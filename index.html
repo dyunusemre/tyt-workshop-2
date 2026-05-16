@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>30 Günde TYT Sosyal Bilimler - Çalışma Platformu</title>
+    <title>30 Günde TYT Sosyal Bilimler - 5-10 Net Hedefi (Sıfırdan)</title>
     <style>
         * {
             margin: 0;
@@ -321,7 +321,7 @@
     <div class="container">
         <div class="header">
             <h1>🎯 30 Günde TYT Sosyal Bilimler</h1>
-            <p>Hedef: 20 Sorudan 8-10 Net!</p>
+            <p>Hedef: 20 Sorudan 5-10 Net! (Sıfırdan Başlayanlar İçin)</p>
             <div class="progress-bar-container">
                 <div class="progress-bar" id="mainProgress" style="width: 0%"></div>
             </div>
@@ -330,9 +330,9 @@
 
         <div class="tabs">
             <button class="tab active" onclick="showTab('giris')">🏠 Başlangıç</button>
-            <button class="tab" onclick="showTab('plan')">📅 30 Günlük Plan</button>
-            <button class="tab" onclick="showTab('kartlar')">🃏 Bilgi Kartları</button>
+            <button class="tab" onclick="showTab('plan')">📚 Çalışma Planı</button>
             <button class="tab" onclick="showTab('teknikler')">🎯 Şık Eleme</button>
+            <button class="tab" onclick="showTab('kartlar')">🃏 Bilgi Kartları (110)</button>
             <button class="tab" onclick="showTab('istatistik')">📊 İlerleme</button>
         </div>
 
@@ -341,7 +341,7 @@
             <div id="giris" class="tab-content active">
                 <div class="motivasyon-box">
                     <span class="emoji">🔥</span>
-                    Sıfırdan başlıyorsun ama 30 günde 8-10 net yapabilirsin!
+                    Sıfırdan başlıyorsun ama 30 günde 5-10 net yapabilirsin! GERÇEKÇİ HEDEF!
                 </div>
 
                 <div class="stats">
@@ -351,10 +351,10 @@
                     </div>
                     <div class="stat-card">
                         <div class="stat-value" id="cardCounter">0</div>
-                        <div class="stat-label">Ezberlenmiş Kart</div>
+                        <div class="stat-label">Ezberlenmiş Kart / 110</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-value">8-10</div>
+                        <div class="stat-value">5-10</div>
                         <div class="stat-label">Hedef Net</div>
                     </div>
                 </div>
@@ -365,10 +365,11 @@
                     
                     <h4 style="margin-top: 20px; margin-bottom: 10px;">✅ Yapman Gerekenler:</h4>
                     <ul style="margin-left: 20px; line-height: 1.8;">
-                        <li><strong>Günde 2 saat çalış</strong> (1.5 saat teori/kartlar + 30 dk soru)</li>
-                        <li><strong>Her gün "30 Günlük Plan" sekmesine</strong> gir ve günlük görevini tamamla</li>
-                        <li><strong>Bilgi kartlarını tablet/telefon/bilgisayarından çalış</strong> (artık A6 kağıt gerekmez!)</li>
-                        <li><strong>Her kartı 3 kez tekrar et</strong> - ezberlemek için önemli</li>
+                        <li><strong>🚨 İLK ÖNCE "Şık Eleme" sekmesini oku!</strong> Bilmesen bile 2-3 net yaparsın</li>
+                        <li><strong>Günde 1.5-2 saat çalış</strong> (1 saat teori + 30 dk SORU ÇÖZ)</li>
+                        <li><strong>Her 2-3 günde MUTLAKA soru çöz</strong> - Pratik olmazsa sınavda şaşırırsın!</li>
+                        <li><strong>🔥 TEMEL 50 kartı ezberle</strong> (5-10 net için yeter!) - ÖSYM'nin HER YIL sorduğu konular</li>
+                        <li><strong>⭐ Hedefin 7+ netse</strong> ORTA kartları (51-80) da öğren</li>
                         <li><strong>Anlamadığın kavramlar için</strong> aşağıdaki kaynaklara bak</li>
                     </ul>
 
@@ -393,277 +394,291 @@
                 </div>
 
                 <div class="card">
-                    <h3>🎯 30 Günlük Hedef Dağılımı</h3>
+                    <h3>🎯 30 Günlük Hedef Dağılımı (GERÇEKÇİ!)</h3>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
                         <div style="background: #e0f2fe; padding: 15px; border-radius: 8px;">
                             <h4 style="color: #0369a1;">📜 TARİH (5 soru)</h4>
-                            <p style="margin-top: 10px; font-size: 1.8em; font-weight: bold; color: #0369a1;">2-3 net</p>
-                            <p style="margin-top: 5px; font-size: 0.9em; color: #075985;">İlk Türk Devletleri + Milli Mücadele odaklı</p>
+                            <p style="margin-top: 10px; font-size: 1.8em; font-weight: bold; color: #0369a1;">1-2 net</p>
+                            <p style="margin-top: 5px; font-size: 0.9em; color: #075985;">Sadece Milli Mücadele + İlk Türk Devletleri (sürekli çıkan)</p>
                         </div>
                         <div style="background: #dcfce7; padding: 15px; border-radius: 8px;">
                             <h4 style="color: #166534;">🗺️ COĞRAFYA (5 soru)</h4>
-                            <p style="margin-top: 10px; font-size: 1.8em; font-weight: bold; color: #166534;">3 net</p>
-                            <p style="margin-top: 5px; font-size: 0.9em; color: #15803d;">Grafik okuma + Alt dallar + Doğal afetler</p>
+                            <p style="margin-top: 10px; font-size: 1.8em; font-weight: bold; color: #166534;">2-3 net</p>
+                            <p style="margin-top: 5px; font-size: 0.9em; color: #15803d;">Grafik okuma + Alt dallar (her yıl çıkıyor!)</p>
                         </div>
                         <div style="background: #fce7f3; padding: 15px; border-radius: 8px;">
                             <h4 style="color: #9f1239;">🧠 FELSEFE (10 soru)</h4>
-                            <p style="margin-top: 10px; font-size: 1.8em; font-weight: bold; color: #9f1239;">4-5 net</p>
-                            <p style="margin-top: 5px; font-size: 0.9em; color: #be123c;">Felsefe tanımı + Ahlak + Metin analizi</p>
+                            <p style="margin-top: 10px; font-size: 1.8em; font-weight: bold; color: #9f1239;">2-5 net</p>
+                            <p style="margin-top: 5px; font-size: 0.9em; color: #be123c;">Felsefe tanımı + Metin analizi (şık eleme ile 2 net GARANTİ!)</p>
                         </div>
                     </div>
                 </div>
 
                 <div style="text-align: center; margin-top: 30px;">
-                    <button class="btn btn-primary" onclick="showTab('plan')" style="font-size: 1.2em; padding: 15px 40px;">
-                        🚀 Hadi Başlayalım!
+                    <button class="btn btn-primary" onclick="showTab('teknikler')" style="font-size: 1.2em; padding: 15px 40px; background: #ef4444;">
+                        🚨 ÖNCE Şık Eleme Tekniklerini Öğren!
+                    </button>
+                    <button class="btn btn-primary" onclick="showTab('plan')" style="font-size: 1.2em; padding: 15px 40px; margin-left: 15px;">
+                        🚀 Çalışma Planına Başla
                     </button>
                 </div>
             </div>
 
-            <!-- 30 GÜNLÜK PLAN TAB -->
+            <!-- ÇALIŞMA PLANI TAB -->
             <div id="plan" class="tab-content">
                 <div class="motivasyon-box">
                     <span class="emoji">💪</span>
-                    Günlük görevini tamamla, kutuyu işaretle!
+                    Kendi hızında ilerle! Her modülü bitirince kutucuğu işaretle.
+                </div>
+
+                <div class="card" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white; margin-bottom: 20px;">
+                    <h3>⚠️ ÖNEMLİ: Çalışma Sırası</h3>
+                    <ol style="margin-left: 20px; line-height: 2; font-size: 1.1em;">
+                        <li><strong>1. ÖNCE ŞIK ELEME TEKNİKLERİNİ ÖĞREN!</strong> (En önemli - Bilmesen bile 2-3 net!)</li>
+                        <li><strong>2. Her konuyu öğrendikten HEMEN sonra soru çöz!</strong> (Pratik olmazsa unutursun)</li>
+                        <li><strong>3. Her 5-7 modülde bir TÜM KARTLARI TEKRAR ET!</strong> (Pekiştirme)</li>
+                        <li><strong>4. Son aşama: Sadece tam deneme + şık eleme tekrarı!</strong></li>
+                    </ol>
                 </div>
 
                 <div class="week-section">
-                    <div class="week-header">📅 HAFTA 1-2: TEMEL BİLGİLER (Gün 1-14)</div>
+                    <div class="week-header">🎯 AŞAMA 1: ŞIK ELEME + TEMEL KONULAR (Önce Bunlar!)</div>
                     
                     <div class="card">
-                        <h3>🗺️ Coğrafya Temelleri (Gün 1-6)</h3>
+                        <h3>🔥 BAŞLANGIÇ MODÜLLERİ</h3>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day1" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 1:</strong> Coğrafya alt dallarını öğren (Klimatoloji, Jeomorfoloji, vb.) + Kart 1-10<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📚 "Bilgi Kartları" sekmesinden Coğrafya bölümü</small>
+                                <strong>📌 MODÜL 1 (ZORUNLU - İLK ÖNCE!):</strong> ŞIK ELEME TEKNİKLERİNİ ÖĞREN!<br>
+                                <small style="color: var(--text-light);">⏱️ 1-2 saat | "Teknikler" sekmesini oku + 5 örnek soru çöz | 🚨 En önemli modül!</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day2" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 2:</strong> Grafik okuma (sıcaklık-yağış grafikleri) + Kart tekrarı<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎥 YouTube'da "TYT coğrafya grafik okuma" ara</small>
+                                <strong>📌 MODÜL 2:</strong> Coğrafya Alt Dalları (Kart 1-7)<br>
+                                <small style="color: var(--text-light);">⏱️ 1-2 saat | Kartları öğren + 2018 Coğrafya 5 soru çöz</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day3" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 3:</strong> İklim bölgeleri (Akdeniz, Karasal, Tropikal) + Kart 11-15<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📖 Wikipedia'dan "İklim türleri" oku</small>
+                                <strong>📌 MODÜL 3:</strong> Grafik Okuma (Kart 8-12)<br>
+                                <small style="color: var(--text-light);">⏱️ 1-2 saat | Kartları öğren + 2019 Coğrafya 5 soru çöz</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day4" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 4:</strong> Doğal afetler (Heyelan, Erozyon, Deprem) + Kart 16-20<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎯 "Şık Eleme" sekmesinden teknik öğren</small>
+                                <strong>📌 MODÜL 4:</strong> İlk Türk Devletleri (Kart 13-18)<br>
+                                <small style="color: var(--text-light);">⏱️ 1-2 saat | Töre, Kurultay, Hun-Göktürk + 2018 Tarih 3 soru</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day5" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 5:</strong> Tüm Coğrafya kartlarını tekrar et (1-20)<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | ✅ Her kartı 2 kez çevir</small>
+                                <strong>📌 MODÜL 5:</strong> Milli Mücadele (Kart 19-25)<br>
+                                <small style="color: var(--text-light);">⏱️ 1-2 saat | Kongreler, TBMM, Lozan + 2019 Tarih 3 soru</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day6" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 6:</strong> 2018-2019 Coğrafya sorularını çöz (10 soru)<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📝 Hataları not al, kartlara geri dön</small>
+                                <strong>📌 MODÜL 6:</strong> Felsefe Nedir? (Kart 26-32)<br>
+                                <small style="color: var(--text-light);">⏱️ 1-2 saat | Felsefe tanımı + ahlak + 2018 Felsefe 5 soru</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day7" onchange="updateProgress()">
+                            <div>
+                                <strong>✅ KONTROL NOKTASI 1:</strong> TÜM KARTLARI TEKRAR (1-32) + 10 karışık soru<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🔄 İlk 6 modülü pekiştir</small>
                             </div>
                         </div>
                     </div>
 
+                </div>
+
+                <div class="week-section">
+                    <div class="week-header">📈 AŞAMA 2: METİN ANALİZİ + PRATİK</div>
+                    
                     <div class="card">
-                        <h3>📜 Tarih Temelleri (Gün 7-10)</h3>
-                        <div class="day-item">
-                            <input type="checkbox" class="day-checkbox" id="day7" onchange="updateProgress()">
-                            <div>
-                                <strong>Gün 7:</strong> İlk Türk Devletleri (Hun-Göktürk-Uygur) + Kart 21-28<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎥 "İlk Türk devletleri kısa özet" izle</small>
-                            </div>
-                        </div>
+                        <h3>💡 ORTA SEVİYE MODÜLLERİ</h3>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day8" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 8:</strong> Töre, Kurultay, Ordu sistemi kavramları + Kart tekrar<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📚 Kartlar 21-28 ezberle</small>
+                                <strong>📌 MODÜL 7:</strong> Metin analizi tekniği öğren + Felsefe Kart 33-38 + 5 metin sorusu<br>
+                                <small style="color: var(--text-light);">⏱️ 1.5 saat | 🎯 "Hangisi SÖYLENEMEZ" tekniği</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day9" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 9:</strong> Milli Mücadele (Kongreler, Heyet-i Temsiliye) + Kart 29-35<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎥 "Milli Mücadele özet" YouTube</small>
+                                <strong>📌 MODÜL 8:</strong> Ahlak felsefesi (Kart 39-44) + 2020 Felsefe 5 soru<br>
+                                <small style="color: var(--text-light);">⏱️ 1.5 saat | 🧠 Aristoteles, Kant</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day10" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 10:</strong> Lozan Konferansı + Tüm Tarih kartları tekrar (21-35)<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📝 2018-2019 Tarih soruları çöz</small>
+                                <strong>📌 MODÜL 9:</strong> Bilgi felsefesi (Kart 45-50) + 2021 Felsefe 5 soru<br>
+                                <small style="color: var(--text-light);">⏱️ 1.5 saat | 📖 Rasyonalizm, Empirizm</small>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="card">
-                        <h3>🧠 Felsefe Temelleri (Gün 11-14)</h3>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day11" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 11:</strong> "Felsefe nedir?" + Felsefe sorusu vs Bilim sorusu + Kart 36-42<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎥 "Felsefe nedir basit anlatım" izle</small>
+                                <strong>📋 TAM DENEME 1:</strong> 2018 yılı TÜM SORULAR (20 soru, 30 dk süre)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 3-4 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day12" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 12:</strong> Ahlak felsefesi (Aristoteles orta yol, Kant ödev etiği) + Kart 43-50<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📖 Kartları 3 kez tekrar et</small>
+                                <strong>📋 TAM DENEME 2:</strong> 2019 yılı TÜM SORULAR (20 soru, 30 dk süre)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 4-5 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day13" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 13:</strong> Metin analizi + "Hangisi SÖYLENEMEZ" tekniği + Kart 51-55<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎯 Şık Eleme sekmesindeki örnekleri çalış</small>
+                                <strong>🔧 HATA ANALİZİ:</strong> Yanlış yaptığın konuları TEKRAR ET + kartlara geri dön<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🔄 Boşlukları kapat!</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day14" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 14:</strong> Tüm Felsefe kartları TEKRAR (36-55) + 2018-2019 Felsefe çöz<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | ✨ Hafta 1-2 tamamlandı, aferin!</small>
+                                <strong>✅ KONTROL NOKTASI 2:</strong> TÜM KARTLARI TEKRAR (1-50) + 10 karışık soru<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | ✨ Hafta 2 tamamlandı!</small>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="week-section">
-                    <div class="week-header">🎯 HAFTA 3: ŞIK ELEME + SORU ÇÖZME (Gün 15-21)</div>
+                    <div class="week-header">🎯 AŞAMA 3: YOĞUN SORU ÇÖZME</div>
                     
                     <div class="card">
-                        <h3>🔥 Teknik Hafta</h3>
+                        <h3>🔥 PRATİK MODÜLLERİ</h3>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day15" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 15:</strong> "Hangisi SÖYLENEMEZ/ULAŞILAMAZ" sorularını çöz (20 soru)<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📝 2018-2020 tüm sınav soruları</small>
+                                <strong>📋 TAM DENEME 3:</strong> 2020 yılı TÜM SORULAR (20 soru, 30 dk)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 4-5 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day16" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 16:</strong> Aşırı şıkları eleme ("her zaman", "hiçbir", "sadece")<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎯 Şık Eleme sekmesi + pratik</small>
+                                <strong>📋 TAM DENEME 4:</strong> 2021 yılı TÜM SORULAR (20 soru, 30 dk)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 5-6 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day17" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 17:</strong> 2018 yılı TÜM sorular (15 soru) + hata analizi<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Kaç net yaptın? Hedef: 4-5</small>
+                                <strong>📋 TAM DENEME 5:</strong> 2022 yılı TÜM SORULAR (20 soru, 30 dk)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 5-6 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day18" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 18:</strong> 2019 yılı TÜM sorular (15 soru) + hata analizi<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 5-6 net</small>
+                                <strong>🔧 HATA ANALİZİ 2:</strong> Yanlış yaptığın konuları TEKRAR + 50 kart gözden geçir<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🔄 Eksikleri kapat!</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day19" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 19:</strong> 2020 yılı TÜM sorular (15 soru) + hata analizi<br>
+                                <strong>📋 TAM DENEME 6:</strong> 2023 yılı TÜM SORULAR (20 soru, 30 dk)<br>
                                 <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 6-7 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day20" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 20:</strong> Yanlış yaptığın konulara GERİ DÖN + kartları tekrar et<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🔄 Boşlukları kapat!</small>
+                                <strong>📋 TAM DENEME 7:</strong> 2024 yılı TÜM SORULAR (20 soru, 30 dk)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 6-8 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day21" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 21:</strong> TÜM BİLGİ KARTLARINI TEKRAR ET (1-55)<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 💪 Hafta 3 tamamlandı!</small>
+                                <strong>✅ KONTROL NOKTASI 3:</strong> TÜM 50 KARTI HİZLI TEKRAR + 10 karışık soru<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 💪 Hafta 3 tamam!</small>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="week-section">
-                    <div class="week-header">🏆 HAFTA 4: ORTA KONULAR + DENEME (Gün 22-30)</div>
+                    <div class="week-header">🏆 AŞAMA 4: FİNAL SPRINT</div>
                     
                     <div class="card">
-                        <h3>💯 Final Sprint</h3>
+                        <h3>💯 FİNAL MODÜLLERİ</h3>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day22" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 22:</strong> Bilgi Felsefesi temelleri + Kart 56-60<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📖 Rasyonalizm, Empirizm, Kuşkuculuk</small>
+                                <strong>📋 TAM DENEME 8:</strong> 2025 yılı TÜM SORULAR (20 soru, 30 dk)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 7-9 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day23" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 23:</strong> Türkiye Coğrafyası (bölgeler, nüfus) + Kart 61-65<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🗺️ 7 Bölge + temel özellikler</small>
+                                <strong>🔧 SON HATA ANALİZİ:</strong> Son hata analizi + eksik konuları kapat<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🔄 Boşlukları doldur!</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day24" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 24:</strong> Osmanlı tarihi (temel olaylar) + Kart 66-70<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📜 Kuruluş, Tanzimat kısa özet</small>
+                                <strong>📋 FİNAL DENEME 1:</strong> TAM DENEME 1 (20 soru, 30 dk - Zaman basıncı altında!)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | ⏰ Gerçek sınav gibi çöz!</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day25" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 25:</strong> 2021-2022 yılları TÜM SORULAR (30 soru)<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 12-14 net</small>
+                                <strong>🔍 FİNAL ANALİZ:</strong> Deneme 1 hata analizi + 50 kart hızlı tekrar<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📖 Eksikler neler?</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day26" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 26:</strong> 2023-2024 yılları TÜM SORULAR (30 soru)<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 14-16 net</small>
+                                <strong>📋 FİNAL DENEME 2:</strong> TAM DENEME 2 (20 soru, 30 dk)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 8-10 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day27" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 27:</strong> 2025 yılı TÜM SORULAR (15 soru) + hata analizi<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 8 net</small>
+                                <strong>🎯 ŞIK ELEME TEKRAR:</strong> ŞIK ELEME TEKNİKLERİNİ TEKRAR ET + 15 karışık soru<br>
+                                <small style="color: var(--text-light);">⏱️ 1.5 saat | 🎯 Teknikler senin sırrın!</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day28" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 28:</strong> TAM DENEME 1 (20 soru, 30 dk süre)<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | ⏰ Zamanlama önemli!</small>
+                                <strong>📋 FİNAL DENEME 3:</strong> TAM DENEME 3 (20 soru, 30 dk) - SON TEST!<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 8-10 net</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day29" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 29:</strong> TÜM KARTLAR SON TEKRAR (1-70)<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🔄 Final tekrarı!</small>
+                                <strong>✨ SON TEKRAR:</strong> TÜM 50 KARTI SON KEZ TEKRAR + RAHATLA<br>
+                                <small style="color: var(--text-light);">⏱️ 1.5 saat | ✨ Hazırsın!</small>
                             </div>
                         </div>
                         <div class="day-item">
                             <input type="checkbox" class="day-checkbox" id="day30" onchange="updateProgress()">
                             <div>
-                                <strong>Gün 30:</strong> TAM DENEME 2 (20 soru, 30 dk) + SINAVA HAZIRSIN!<br>
-                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎉 TEBRİKLER! 30 gün tamamlandı!</small>
+                                <strong>🎉 SINAV GÜNÜ HAZIRLIK:</strong> SADECE ŞIK ELEME TEKNİKLERİNİ GÖZDEN GEÇİR + ERKEN YAT!<br>
+                                <small style="color: var(--text-light);">⏱️ 1 saat | 🎉 YARIN SINAV! RAHAT OL, GÜVEN!</small>
                             </div>
                         </div>
                     </div>
@@ -677,8 +692,31 @@
                     Kartlara tıkla, arkasını gör, ezberle!
                 </div>
 
+                <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h3>📊 KART DERECELENDİRME SİSTEMİ</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
+                        <div style="background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px; color: #1e293b;">
+                            <h4 style="color: #ef4444;">🔥 TEMEL (Kart 1-50)</h4>
+                            <p style="margin-top: 10px; font-size: 0.9em;">ÖSYM <strong>HER YIL</strong> soruyor! Bu kartlar <strong>ZORUNLU</strong>. 5-10 net için bunları bilmen şart!</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px; color: #1e293b;">
+                            <h4 style="color: #f59e0b;">⭐ ORTA (Kart 51-80)</h4>
+                            <p style="margin-top: 10px; font-size: 0.9em;">2-3 yılda bir çıkıyor. Temel kartları bitirdiysen bunlara geç. <strong>7-12 net</strong> hedefi için!</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px; color: #1e293b;">
+                            <h4 style="color: #8b5cf6;">💎 NADİR (Kart 81-110)</h4>
+                            <p style="margin-top: 10px; font-size: 0.9em;">Nadiren çıkıyor. <strong>İleri seviye</strong> öğrenciler için. 12+ net hedefi varsa öğren.</p>
+                        </div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.15); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <p style="font-size: 1.1em; font-weight: bold;">💡 TAVSİYE:</p>
+                        <p style="margin-top: 10px; line-height: 1.8;">Önce 🔥 TEMEL kartları (1-50) bitir. Bunları %80+ ezberlediysen ⭐ ORTA kartlara geç. Hedefin 5-10 netse 💎 NADİR kartlara gerek yok!</p>
+                    </div>
+                </div>
+
                 <div class="card">
-                    <h3>🗺️ COĞRAFYA KARTLARI (1-20)</h3>
+                    <h3>🔥 TEMEL COĞRAFYA KARTLARI (1-20)</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Bu kartlar ÖSYM tarafından HER YIL sorulmaktadır!</p>
                     
                     <div class="flash-card" onclick="flipCard(this)">
                         <div class="flash-card-front">
@@ -882,7 +920,8 @@
                 </div>
 
                 <div class="card">
-                    <h3>📜 TARİH KARTLARI (21-35)</h3>
+                    <h3>🔥 TEMEL TARİH KARTLARI (21-35)</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">İlk Türk Devletleri ve Milli Mücadele - ÖSYM'nin favorileri!</p>
                     
                     <div class="flash-card" onclick="flipCard(this)">
                         <div class="flash-card-front">
@@ -1036,7 +1075,8 @@
                 </div>
 
                 <div class="card">
-                    <h3>🧠 FELSEFE KARTLARI (36-55)</h3>
+                    <h3>🔥 TEMEL FELSEFE KARTLARI (36-55)</h3>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Felsefe tanımı, bilgi felsefesi, ahlak - Metin sorularında kullanacaksın!</p>
                     
                     <div class="flash-card" onclick="flipCard(this)">
                         <div class="flash-card-front">
@@ -1239,8 +1279,10 @@
                     </div>
                 </div>
 
-                <div class="card">
-                    <h3>🗺️ EK COĞRAFYA KARTLARI (56-75)</h3>
+                <div class="card" style="border-left: 4px solid var(--warning); background: #fef3c7;">
+                    <h3>⭐ ORTA SEVİYE COĞRAFYA KARTLARI (56-75)</h3>
+                    <p style="color: var(--warning); font-weight: bold; margin-bottom: 10px;">📌 ÖNCE 1-55 ARASINDAKİ TEMEL KARTLARI BİTİR!</p>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Bu kartlar 2-3 yılda bir çıkıyor. İklim detayları, doğal afetler, nüfus analizleri.</p>
                     
                     <div class="flash-card" onclick="flipCard(this)">
                         <div class="flash-card-front">
@@ -1443,8 +1485,10 @@
                     </div>
                 </div>
 
-                <div class="card">
-                    <h3>📜 EK TARİH KARTLARI (76-90)</h3>
+                <div class="card" style="border-left: 4px solid var(--warning); background: #fef3c7;">
+                    <h3>⭐ ORTA SEVİYE TARİH KARTLARI (76-90)</h3>
+                    <p style="color: var(--warning); font-weight: bold; margin-bottom: 10px;">📌 ÖNCE 21-35 ARASINDAKİ TEMEL KARTLARI BİTİR!</p>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Gazne, Selçuklu, Osmanlı detayları - Bazı yıllarda çıkıyor.</p>
                     
                     <div class="flash-card" onclick="flipCard(this)">
                         <div class="flash-card-front">
@@ -1597,8 +1641,10 @@
                     </div>
                 </div>
 
-                <div class="card">
-                    <h3>🧠 EK FELSEFE KARTLARI (91-110)</h3>
+                <div class="card" style="border-left: 4px solid #8b5cf6; background: #e9d5ff;">
+                    <h3>💎 İLERİ SEVİYE FELSEFE KARTLARI (91-110)</h3>
+                    <p style="color: #8b5cf6; font-weight: bold; margin-bottom: 10px;">⚠️ NADİREN ÇIKIYOR - İLERİ SEVIYE!</p>
+                    <p style="color: var(--text-light); margin-bottom: 15px;">Platon İdealar, Descartes, Hegel, Nietzsche - 12+ net hedefi olanlar için.</p>
                     
                     <div class="flash-card" onclick="flipCard(this)">
                         <div class="flash-card-front">
@@ -1802,9 +1848,22 @@
                 </div>
 
                 <div style="text-align: center; margin-top: 30px;">
-                    <button class="btn btn-primary" onclick="markAllCardsLearned()">
-                        ✅ Tüm Kartları Öğrendim! (+110 Kart)
-                    </button>
+                    <div style="display: inline-flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                        <button class="btn btn-primary" onclick="markCardsLearned(50)" style="background: var(--danger);">
+                            🔥 TEMEL 50 Kartı Bitirdim!
+                        </button>
+                        <button class="btn btn-primary" onclick="markCardsLearned(80)" style="background: var(--warning);">
+                            ⭐ ORTA 30 Kartı da Bitirdim! (50+30=80)
+                        </button>
+                        <button class="btn btn-primary" onclick="markCardsLearned(110)" style="background: #8b5cf6;">
+                            💎 TÜM 110 Kartı Tamamladım!
+                        </button>
+                    </div>
+                    <p style="margin-top: 20px; color: var(--text-light); font-size: 0.9em;">
+                        <strong>💡 TAVSİYE:</strong> 5-10 net hedefin varsa sadece 🔥 TEMEL kartları (1-50) bitir.<br>
+                        7-12 net hedefin varsa ⭐ ORTA kartlara (51-80) da bak.<br>
+                        12+ net için 💎 İLERİ SEVİYE kartları (81-110) öğren.
+                    </p>
                 </div>
             </div>
 
@@ -2164,7 +2223,7 @@
                             <div style="background: var(--bg-light); height: 8px; border-radius: 10px; overflow: hidden;">
                                 <div id="cardProgressBar" style="background: var(--warning); height: 100%; width: 0%; transition: width 0.5s;"></div>
                             </div>
-                            <small style="color: var(--text-light); margin-top: 5px; display: block;">70 Karttan <span id="remainingCards">70</span> kart kaldı</small>
+                            <small style="color: var(--text-light); margin-top: 5px; display: block;">110 Karttan <span id="remainingCards">110</span> kart kaldı</small>
                         </div>
                     </div>
                     <div class="stat-card">
@@ -2310,15 +2369,20 @@
             document.getElementById('week4Text').textContent = `${week4}/9 gün`;
         }
 
-        function markAllCardsLearned() {
-            const newTotal = 110;
-            localStorage.setItem(STORAGE_KEYS.learnedCards, newTotal);
-            document.getElementById('cardCounter').textContent = newTotal;
-            document.getElementById('learnedCards').textContent = newTotal;
-            document.getElementById('remainingCards').textContent = 110 - newTotal;
-            document.getElementById('cardProgressBar').style.width = (newTotal / 110 * 100) + '%';
+        function markCardsLearned(cardCount) {
+            const messages = {
+                50: '🔥 MUHTEŞEM! TEMEL 50 kartı bitirdin!\n\n✅ ÖSYM\'nin HER YIL sorduğu tüm konulara hakimsin.\n✅ 5-10 net yapabilirsin!\n\n💡 Şimdi SORU ÇÖZMEYE odaklan. Hedefin 7+ netse ORTA kartlara geçebilirsin.',
+                80: '⭐ SÜPER! 80 kart tamamlandı!\n\n✅ Temel + Orta seviye konuları biliyorsun.\n✅ 7-12 net yapma potansiyelin var!\n\n💡 Hedefin 12+ netse İLERİ SEVİYE kartlara geçebilirsin.',
+                110: '💎 EFSANE! TÜM 110 KARTI BİTİRDİN!\n\n🏆 Sosyal bilimler konusunda UZMANSIN!\n🏆 12+ net yapabilirsin!\n\n🎯 Artık sadece DENEME ÇÖZ ve teknikleri uygula!'
+            };
             
-            alert('🎉 MUHTEŞEM! 110 kartın TAMAMINI tamamladın! Artık tüm temel bilgilere sahipsin. Soru çözmeye odaklan!');
+            localStorage.setItem(STORAGE_KEYS.learnedCards, cardCount);
+            document.getElementById('cardCounter').textContent = cardCount;
+            document.getElementById('learnedCards').textContent = cardCount;
+            document.getElementById('remainingCards').textContent = 110 - cardCount;
+            document.getElementById('cardProgressBar').style.width = (cardCount / 110 * 100) + '%';
+            
+            alert(messages[cardCount]);
             checkBadges(parseInt(localStorage.getItem(STORAGE_KEYS.completedDays) || 0));
         }
 
@@ -2358,8 +2422,10 @@
                 { id: 'week2', condition: completedDays >= 14, text: '🔥 2. Hafta', desc: '14 gün tamamlandı' },
                 { id: 'week3', condition: completedDays >= 21, text: '💪 3. Hafta', desc: '21 gün tamamlandı' },
                 { id: 'champion', condition: completedDays >= 30, text: '🏆 ŞAMPİYON', desc: '30 gün tamamlandı!' },
-                { id: 'card_master', condition: learnedCards >= 55, text: '🃏 Kart Ustası', desc: '55+ kart ezberledim' },
-                { id: 'card_legend', condition: learnedCards >= 110, text: '👑 Kart Efsanesi', desc: '110 kartın TAMAMINI ezberledim!' },
+                { id: 'card_basic', condition: learnedCards >= 25, text: '🃏 Yolda', desc: '25+ kart ezberledim' },
+                { id: 'card_master', condition: learnedCards >= 50, text: '🔥 Temel Tamam', desc: '50 TEMEL kartı bitirdim!' },
+                { id: 'card_advanced', condition: learnedCards >= 80, text: '⭐ İleri Seviye', desc: '80 kart (Temel+Orta) bitirdim!' },
+                { id: 'card_legend', condition: learnedCards >= 110, text: '💎 EFSANE', desc: 'TÜM 110 kartı ezberledim!' },
                 { id: 'streak_5', condition: streak >= 5, text: '🔥 5 Gün Seri', desc: '5 gün üst üste çalıştım' },
                 { id: 'streak_10', condition: streak >= 10, text: '⚡ 10 Gün Seri', desc: '10 gün üst üste çalıştım' }
             ];
@@ -2418,8 +2484,8 @@
             // İstatistikleri güncelle
             document.getElementById('cardCounter').textContent = learnedCards;
             document.getElementById('learnedCards').textContent = learnedCards;
-            document.getElementById('remainingCards').textContent = 110 - learnedCards;
-            document.getElementById('cardProgressBar').style.width = (learnedCards / 110 * 100) + '%';
+            document.getElementById('remainingCards').textContent = 50 - learnedCards;
+            document.getElementById('cardProgressBar').style.width = (learnedCards / 50 * 100) + '%';
 
             updateProgress();
         }
