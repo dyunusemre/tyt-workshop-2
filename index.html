@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Günde TYT Sosyal Bilimler - Çalışma Platformu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-light);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .progress-bar-container {
+            background: rgba(255,255,255,0.2);
+            height: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--success);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            border-bottom: 2px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: var(--bg-light);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.3em;
+        }
+
+        .day-item {
+            background: var(--bg-light);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .day-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: var(--success);
+        }
+
+        .day-item.completed {
+            opacity: 0.7;
+            text-decoration: line-through;
+        }
+
+        .flash-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.3s;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .flash-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .flash-card.flipped {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+        }
+
+        .flash-card-front, .flash-card-back {
+            text-align: center;
+        }
+
+        .flash-card-back {
+            display: none;
+        }
+
+        .flash-card.flipped .flash-card-front {
+            display: none;
+        }
+
+        .flash-card.flipped .flash-card-back {
+            display: block;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-info { background: #dbeafe; color: #1e40af; }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+        }
+
+        .motivasyon-box {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.2em;
+            box-shadow: 0 4px 15px rgba(238,90,111,0.4);
+        }
+
+        .week-section {
+            margin-bottom: 30px;
+        }
+
+        .week-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .resource-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin: 5px 0;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 30 Günde TYT Sosyal Bilimler</h1>
+            <p>Hedef: 20 Sorudan 8-10 Net!</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="mainProgress" style="width: 0%"></div>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.9em;" id="progressText">Henüz başlamadın - Hadi başla! 💪</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('giris')">🏠 Başlangıç</button>
+            <button class="tab" onclick="showTab('plan')">📅 30 Günlük Plan</button>
+            <button class="tab" onclick="showTab('kartlar')">🃏 Bilgi Kartları</button>
+            <button class="tab" onclick="showTab('teknikler')">🎯 Şık Eleme</button>
+            <button class="tab" onclick="showTab('istatistik')">📊 İlerleme</button>
+        </div>
+
+        <div class="content">
+            <!-- GİRİŞ TAB -->
+            <div id="giris" class="tab-content active">
+                <div class="motivasyon-box">
+                    <span class="emoji">🔥</span>
+                    Sıfırdan başlıyorsun ama 30 günde 8-10 net yapabilirsin!
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="dayCounter">0</div>
+                        <div class="stat-label">Tamamlanan Gün</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="cardCounter">0</div>
+                        <div class="stat-label">Ezberlenmiş Kart</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">8-10</div>
+                        <div class="stat-label">Hedef Net</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>👋 Merhaba! İşte Başlangıç Rehberin</h3>
+                    <p style="margin-bottom: 15px;">Tarih, Coğrafya ve Felsefe hakkında bilgin sıfıra yakın olabilir - sorun değil! Bu platform senin için özel olarak hazırlandı.</p>
+                    
+                    <h4 style="margin-top: 20px; margin-bottom: 10px;">✅ Yapman Gerekenler:</h4>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li><strong>Günde 2 saat çalış</strong> (1.5 saat teori/kartlar + 30 dk soru)</li>
+                        <li><strong>Her gün "30 Günlük Plan" sekmesine</strong> gir ve günlük görevini tamamla</li>
+                        <li><strong>Bilgi kartlarını tablet/telefon/bilgisayarından çalış</strong> (artık A6 kağıt gerekmez!)</li>
+                        <li><strong>Her kartı 3 kez tekrar et</strong> - ezberlemek için önemli</li>
+                        <li><strong>Anlamadığın kavramlar için</strong> aşağıdaki kaynaklara bak</li>
+                    </ul>
+
+                    <h4 style="margin-top: 25px; margin-bottom: 10px;">📚 Ücretsiz Kaynaklar (Eksik Bilgiler İçin):</h4>
+                    <div style="background: var(--bg-light); padding: 15px; border-radius: 8px; margin-top: 10px;">
+                        <p><strong>🎥 YouTube Kanalları:</strong></p>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>Tarih:</strong> "TYT tarih konu anlatımı" ara - Kamp2023, Tonguç Akademi</li>
+                            <li><strong>Coğrafya:</strong> "TYT coğrafya temel kavramlar" - Auzef açık ders</li>
+                            <li><strong>Felsefe:</strong> "Felsefe nedir temel kavramlar" - Okulöncesinden Üniversiteye</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>📖 Web Siteleri:</strong></p>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li>Wikipedia Türkçe (temel tanımlar için)</li>
+                            <li>Khan Academy Türkçe (var olan konular için)</li>
+                            <li>ÖSYM geçmiş yıllar soruları (pratik için)</li>
+                        </ul>
+                    </div>
+
+                    <h4 style="margin-top: 25px; margin-bottom: 10px;">⚠️ ÖNEMLİ:</h4>
+                    <p style="color: var(--danger); font-weight: bold;">Bu sayfa çevrimdışı çalışır ve verileriniz tarayıcınızda saklanır. Tarayıcı geçmişini/çerezleri SİLME yoksa ilerleme kaybedersin!</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 30 Günlük Hedef Dağılımı</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
+                        <div style="background: #e0f2fe; padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #0369a1;">📜 TARİH (5 soru)</h4>
+                            <p style="margin-top: 10px; font-size: 1.8em; font-weight: bold; color: #0369a1;">2-3 net</p>
+                            <p style="margin-top: 5px; font-size: 0.9em; color: #075985;">İlk Türk Devletleri + Milli Mücadele odaklı</p>
+                        </div>
+                        <div style="background: #dcfce7; padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #166534;">🗺️ COĞRAFYA (5 soru)</h4>
+                            <p style="margin-top: 10px; font-size: 1.8em; font-weight: bold; color: #166534;">3 net</p>
+                            <p style="margin-top: 5px; font-size: 0.9em; color: #15803d;">Grafik okuma + Alt dallar + Doğal afetler</p>
+                        </div>
+                        <div style="background: #fce7f3; padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #9f1239;">🧠 FELSEFE (10 soru)</h4>
+                            <p style="margin-top: 10px; font-size: 1.8em; font-weight: bold; color: #9f1239;">4-5 net</p>
+                            <p style="margin-top: 5px; font-size: 0.9em; color: #be123c;">Felsefe tanımı + Ahlak + Metin analizi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary" onclick="showTab('plan')" style="font-size: 1.2em; padding: 15px 40px;">
+                        🚀 Hadi Başlayalım!
+                    </button>
+                </div>
+            </div>
+
+            <!-- 30 GÜNLÜK PLAN TAB -->
+            <div id="plan" class="tab-content">
+                <div class="motivasyon-box">
+                    <span class="emoji">💪</span>
+                    Günlük görevini tamamla, kutuyu işaretle!
+                </div>
+
+                <div class="week-section">
+                    <div class="week-header">📅 HAFTA 1-2: TEMEL BİLGİLER (Gün 1-14)</div>
+                    
+                    <div class="card">
+                        <h3>🗺️ Coğrafya Temelleri (Gün 1-6)</h3>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day1" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 1:</strong> Coğrafya alt dallarını öğren (Klimatoloji, Jeomorfoloji, vb.) + Kart 1-10<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📚 "Bilgi Kartları" sekmesinden Coğrafya bölümü</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day2" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 2:</strong> Grafik okuma (sıcaklık-yağış grafikleri) + Kart tekrarı<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎥 YouTube'da "TYT coğrafya grafik okuma" ara</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day3" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 3:</strong> İklim bölgeleri (Akdeniz, Karasal, Tropikal) + Kart 11-15<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📖 Wikipedia'dan "İklim türleri" oku</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day4" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 4:</strong> Doğal afetler (Heyelan, Erozyon, Deprem) + Kart 16-20<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎯 "Şık Eleme" sekmesinden teknik öğren</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day5" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 5:</strong> Tüm Coğrafya kartlarını tekrar et (1-20)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | ✅ Her kartı 2 kez çevir</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day6" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 6:</strong> 2018-2019 Coğrafya sorularını çöz (10 soru)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📝 Hataları not al, kartlara geri dön</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>📜 Tarih Temelleri (Gün 7-10)</h3>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day7" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 7:</strong> İlk Türk Devletleri (Hun-Göktürk-Uygur) + Kart 21-28<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎥 "İlk Türk devletleri kısa özet" izle</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day8" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 8:</strong> Töre, Kurultay, Ordu sistemi kavramları + Kart tekrar<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📚 Kartlar 21-28 ezberle</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day9" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 9:</strong> Milli Mücadele (Kongreler, Heyet-i Temsiliye) + Kart 29-35<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎥 "Milli Mücadele özet" YouTube</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day10" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 10:</strong> Lozan Konferansı + Tüm Tarih kartları tekrar (21-35)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📝 2018-2019 Tarih soruları çöz</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>🧠 Felsefe Temelleri (Gün 11-14)</h3>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day11" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 11:</strong> "Felsefe nedir?" + Felsefe sorusu vs Bilim sorusu + Kart 36-42<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎥 "Felsefe nedir basit anlatım" izle</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day12" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 12:</strong> Ahlak felsefesi (Aristoteles orta yol, Kant ödev etiği) + Kart 43-50<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📖 Kartları 3 kez tekrar et</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day13" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 13:</strong> Metin analizi + "Hangisi SÖYLENEMEZ" tekniği + Kart 51-55<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎯 Şık Eleme sekmesindeki örnekleri çalış</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day14" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 14:</strong> Tüm Felsefe kartları TEKRAR (36-55) + 2018-2019 Felsefe çöz<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | ✨ Hafta 1-2 tamamlandı, aferin!</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-section">
+                    <div class="week-header">🎯 HAFTA 3: ŞIK ELEME + SORU ÇÖZME (Gün 15-21)</div>
+                    
+                    <div class="card">
+                        <h3>🔥 Teknik Hafta</h3>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day15" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 15:</strong> "Hangisi SÖYLENEMEZ/ULAŞILAMAZ" sorularını çöz (20 soru)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📝 2018-2020 tüm sınav soruları</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day16" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 16:</strong> Aşırı şıkları eleme ("her zaman", "hiçbir", "sadece")<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎯 Şık Eleme sekmesi + pratik</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day17" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 17:</strong> 2018 yılı TÜM sorular (15 soru) + hata analizi<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Kaç net yaptın? Hedef: 4-5</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day18" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 18:</strong> 2019 yılı TÜM sorular (15 soru) + hata analizi<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 5-6 net</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day19" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 19:</strong> 2020 yılı TÜM sorular (15 soru) + hata analizi<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 6-7 net</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day20" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 20:</strong> Yanlış yaptığın konulara GERİ DÖN + kartları tekrar et<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🔄 Boşlukları kapat!</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day21" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 21:</strong> TÜM BİLGİ KARTLARINI TEKRAR ET (1-55)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 💪 Hafta 3 tamamlandı!</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="week-section">
+                    <div class="week-header">🏆 HAFTA 4: ORTA KONULAR + DENEME (Gün 22-30)</div>
+                    
+                    <div class="card">
+                        <h3>💯 Final Sprint</h3>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day22" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 22:</strong> Bilgi Felsefesi temelleri + Kart 56-60<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📖 Rasyonalizm, Empirizm, Kuşkuculuk</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day23" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 23:</strong> Türkiye Coğrafyası (bölgeler, nüfus) + Kart 61-65<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🗺️ 7 Bölge + temel özellikler</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day24" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 24:</strong> Osmanlı tarihi (temel olaylar) + Kart 66-70<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📜 Kuruluş, Tanzimat kısa özet</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day25" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 25:</strong> 2021-2022 yılları TÜM SORULAR (30 soru)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 12-14 net</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day26" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 26:</strong> 2023-2024 yılları TÜM SORULAR (30 soru)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 14-16 net</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day27" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 27:</strong> 2025 yılı TÜM SORULAR (15 soru) + hata analizi<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 📊 Hedef: 8 net</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day28" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 28:</strong> TAM DENEME 1 (20 soru, 30 dk süre)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | ⏰ Zamanlama önemli!</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day29" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 29:</strong> TÜM KARTLAR SON TEKRAR (1-70)<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🔄 Final tekrarı!</small>
+                            </div>
+                        </div>
+                        <div class="day-item">
+                            <input type="checkbox" class="day-checkbox" id="day30" onchange="updateProgress()">
+                            <div>
+                                <strong>Gün 30:</strong> TAM DENEME 2 (20 soru, 30 dk) + SINAVA HAZIRSIN!<br>
+                                <small style="color: var(--text-light);">⏱️ 2 saat | 🎉 TEBRİKLER! 30 gün tamamlandı!</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BİLGİ KARTLARI TAB -->
+            <div id="kartlar" class="tab-content">
+                <div class="motivasyon-box">
+                    <span class="emoji">🃏</span>
+                    Kartlara tıkla, arkasını gör, ezberle!
+                </div>
+
+                <div class="card">
+                    <h3>🗺️ COĞRAFYA KARTLARI (1-20)</h3>
+                    
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 1</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Klimatoloji nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">İklim bilimi. İklim olaylarını, iklim türlerini, hava durumunu inceleyen coğrafya dalı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 2</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Jeomorfoloji nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Yer şekilleri bilimi. Dağlar, ovalar, vadiler gibi yer şekillerinin oluşumunu, gelişimini ve dağılışını inceler.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 3</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Kartografya nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Harita bilimi. Haritaların hazırlanması, çizimi ve kullanılmasıyla ilgilenir.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 4</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Biyocoğrafya nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Bitki ve hayvan coğrafyası. Canlıların yeryüzündeki dağılışını inceler.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 5</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Heyelan nasıl oluşur?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Zeminin suya doyması + Arazi eğiminin fazla olması = HEYELAN</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 6</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Erozyon nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Toprağın üst verimli katmanının (A horizonu) su, rüzgar veya insan faaliyetleriyle aşınıp taşınması.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 7</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Karstik göller nasıl oluşur?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Kireçtaşı gibi suda çözünen kayaçlar → Obruk/Dolin çukurları → Su birikimi → Karstik göl</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 8</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Troposfer nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Atmosferin en alt katmanı. Su buharı burada. Hava olayları burada olur. Yukarı çıkıldıkça sıcaklık DÜŞER.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 9</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Tundra iklimi nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Kutup bölgelerinde görülür. ÇOK SOĞUK. Kısa yazları var. Yosun ve çalılık bitki örtüsü.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 10</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Akdeniz iklimi özellikleri?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Yaz: SICAK ve KURAK. Kış: Ilık ve yağışlı. Turunçgil yetişir. 30-40° enlemlerde, kıtaların batı kıyılarında.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 11</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Nüfus piramidi nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Bir ülkenin yaş gruplarına göre nüfus dağılımını gösteren grafik. Taban geniş = Genç nüfus fazla.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 12</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Beşeri Coğrafya dalları?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Nüfus Coğrafyası, Yerleşme Coğrafyası, Siyasi Coğrafya, Ulaşım Coğrafyası, Turizm Coğrafyası</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 13</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Şekilsel bölge nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Tek bir unsurun türdeşliğine göre oluşturulan bölge. Örn: Çay üretim bölgesi, Maden çıkarım bölgesi.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 14</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">İşlevsel bölge nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Belirli bir merkezden yönetilen, hizmet sunmak için oluşturulan bölge. Örn: Karayolları hizmet bölgesi, Kalkınma projesi bölgesi.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 15</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Kütle hareketleri nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Yer çekiminin etkisiyle kaya ve toprağın yamaçlardan aşağı kayması. Heyelan, kaya düşmesi, çığ.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 16</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Ortalama yaş genç = ?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Ortalama yaş düşükse (örn: 17 yaş) → Doğum oranı YÜKSEK → Genç nüfus çok → Gelişmekte olan ülke</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 17</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Ekonomik faaliyet grupları?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Birincil: Tarım, madencilik. İkincil: Sanayi, imalat. Üçüncül: Hizmet (öğretmen, şoför). Dörtüncül: Bilgi teknoloji.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 18</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Deprem → Tsunami ilişkisi?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Denizde/kıyıda deprem → Dev dalgalar (tsunami) oluşur. Deprem ayrıca heyelan, çığ, kaya düşmesi tetikler.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 19</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Grafik okuma ipucu?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Sıcaklık-yağış grafiğinde: Yaz yağışı AZ + kış yağışı ÇOK = Akdeniz iklimi. Yıllık yağış DÜŞÜK = Karasal/Çöl.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 20</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Tropikal yağmur ormanı özellikleri?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Yıl boyunca yeşil. ÇOK yağış. Ekvator yakını. Dünyanın en sık bitki örtüsü. Işık isteği yüksek uzun ağaçlar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📜 TARİH KARTLARI (21-35)</h3>
+                    
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 21</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Töre nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">İlk Türk devletlerinde gelenek-görenek ve ahlaki değerlerden oluşan HUKUK sistemi. HERKES (kağan dahil) uymak zorunda.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 22</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Kurultay nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">İlk Türk devletlerinde boyların bir araya geldiği meclis. Savaş-barış, kağan seçimi, önemli kararlar burada alınır.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 23</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Hunlar ordu sistemi?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">ONLU sistem: 10-100-1000-10000 kişilik birlikler. Atlı okçuluk çok gelişmiş. Hilal (kuşatma) taktiği kullanılır.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 24</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Göktürkler kimdir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">552-744 arası Orta Asya'da kurulu Türk devleti. İlk yazılı belgeler (Orhun Yazıtları). Kağan devlet başkanı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 25</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Uygurlar özel özellikleri?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Yerleşik hayata geçen ilk Türkler. Ticaret yolları üzerinde. Budizm, Maniheizm, Hristiyanlık kabul edildi (hoşgörü).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 26</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Selçuklular kimdir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">1040-1308 arası İran-Anadolu'da kurulu Türk-İslam devleti. Malazgirt Zaferi (1071) → Anadolu'nun kapıları açıldı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 27</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Kavimler Göçü nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Hunların batıya ilerlemesiyle Avrupa'daki Germen kavimlerinin hareket etmesi. Sonuç: Avrupa etnik yapısı değişti, Roma zayıfladı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 28</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Mondros Mütarekesi ne zaman?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">30 Ekim 1918. I. Dünya Savaşı sonunda Osmanlı yenildi. Sonuç: İşgaller başladı (İzmir, İstanbul, vb.)</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 29</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Heyet-i Temsiliye nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Sivas Kongresi'nde kuruldu (Eylül 1919). Mustafa Kemal başkan. TBMM açılana kadar yürütme organı olarak çalıştı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 30</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Amasya Genelgesi ne zaman, ne?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">22 Haziran 1919. "Milletin istiklalini yine milletin azim ve kararı kurtaracaktır." Milli irade vurgusu.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 31</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Erzurum Kongresi ne zaman?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">23 Temmuz-7 Ağustos 1919. Doğu illerinin kongresi. "Manda ve himaye kabul edilemez" kararı alındı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 32</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Sivas Kongresi ne zaman?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">4-11 Eylül 1919. TÜM Türkiye'yi temsil etti. Heyet-i Temsiliye kuruldu. "Vatan bölünmez bir bütündür."</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 33</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">TBMM ne zaman açıldı?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">23 Nisan 1920. Ankara'da. Mustafa Kemal başkan. İlk meclis = Kuvvetler birliği (yasama+yürütme+yargı birlikte).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 34</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Lozan Konferansı ne zaman?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">20 Kasım 1922 - 24 Temmuz 1923. İsmet Paşa başkan. "Ben Mudanya'dan geldim" = Savaş kazanmış devlet!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 35</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Misak-ı Milli nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Milli Yemin. 28 Ocak 1920'de Osmanlı Mebusan Meclisi'nde kabul edildi. Türkiye'nin bağımsızlık sınırlarını belirledi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🧠 FELSEFE KARTLARI (36-55)</h3>
+                    
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 36</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Felsefe nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Bilgelik sevgisi. "Nedir?", "Neden?", "Nasıl olmalı?" gibi GENEL sorular sorar. Kesin cevap aramaz, düşündürür.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 37</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Felsefe sorusu vs Bilim sorusu?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Felsefe: "İyi nedir?", "Adalet nedir?" (soyut, evrensel). Bilim: "Bu maddenin kimyasal formülü nedir?" (somut, ölçülebilir).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 38</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Felsefenin özellikleri?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">1) Evrensel (herkese hitap eder). 2) Eleştirel (her şeyi sorgular). 3) Tutarlı. 4) Bütüncül (tüm varlığı ele alır). 5) Kesin sonuçlar içermez.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 39</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Epistemoloji nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Bilgi felsefesi. "Bilgi nedir?", "Bilginin kaynağı nedir?", "Doğru bilgi mümkün mü?" sorularını inceler.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 40</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Ontoloji nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Varlık felsefesi. "Varlık nedir?", "Evren nasıl var oldu?", "Ruh var mı?" gibi soruları inceler.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 41</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Etik (Ahlak Felsefesi) nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">"İyi nedir?", "Kötü nedir?", "Nasıl yaşamalıyız?" sorularını inceler. Ahlaki davranışların temelini arar.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 42</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Estetik (Sanat Felsefesi) nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">"Güzel nedir?", "Sanat eseri nedir?" sorularını inceler. Güzellik ve beğeni kavramlarını araştırır.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 43</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Aristoteles "Orta Yol" nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">İki aşırı uç arasındaki DENGE. Örn: Cesaret = Korkaklık ile Gözüpeklik arasında. Cömertlik = Cimrilik ile Savurganlık arasında.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 44</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Kant Ödev Etiği nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Ahlaki davranış = GÖREV bilinciyle yapılan. SONUCA değil NİYETE bak. Evrensel kurala uy. "İnsanı araç değil AMAÇ gör."</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 45</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Sokrates kimdir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">MÖ 469-399. "Kendini bil." "Biliyorum ki hiçbir şey bilmiyorum." İnsan ve ahlak odaklı felsefe yaptı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 46</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Platon Mağara Alegorisi?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Mağarada zincirliler sadece GÖLGELERİ görür, gerçeği değil. Mesaj: Duyularımız bizi yanıltır, gerçek bilgiye akılla ulaşırız.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 47</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Rasyonalizm nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Bilginin kaynağı AKILDIR. Duyulara güvenilmez. Doğuştan fikirler (apriori) vardır. Örnekler: Descartes, Spinoza.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 48</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Empirizm nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Bilginin kaynağı DENEYİMDİR (duyular). Doğuştan fikir yoktur, zihin boş levhadır. Örnekler: Locke, Hume.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 49</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Kuşkuculuk nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Kesin bilgiye ulaşılamaz der. Her şeyden ŞÜPHE et. Örnek: Descartes ("Düşünüyorum o halde varım" diyene kadar şüphe etti).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 50</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Dualizm (İkicilik) nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">İnsan iki tözden oluşur: BEDEN (madde) + RUH (zihin). Descartes: "Beden ve ruh ayrı varlıklardır."</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 51</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Materyalizm nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Her şey MADDEDEN oluşur. Ruh diye ayrı bir şey yok, beynin işlevidir. Örnek: La Mettrie.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 52</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Özgür irade nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">İnsan kendi seçimlerini yapar, özgürdür. Kader değil AKIL ve İRADE ile hareket eder. Maturidi: "İnsan sorumludur."</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 53</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">"Hangisi SÖYLENEMEZ" nasıl çözülür?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Metinde GEÇMEYEN şıkkı bul. Diğer 4 şık metinde vardır, 1 tanesi yoktur → O cevaptır!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 54</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">"Hangisine ULAŞILAMAZ" nasıl çözülür?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Metinden ÇIKARILAMAYAN şıkkı bul. Şıklar doğru olabilir ama metinde geçmiyor → O cevap!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 55</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Aşırı şıklar nelerdir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">"HER ZAMAN", "HİÇBİR ZAMAN", "SADECE", "MUTLAKA", "TÜM" → Bu kelimeler genelde YANLIŞ şıklardadır, ele!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🗺️ EK COĞRAFYA KARTLARI (56-75)</h3>
+                    
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 56</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Atmosfer katmanları nelerdir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">1) TROPOSFER (en alt, hava olayları). 2) STRATOSFER (ozon tabakası). 3) MEZOSFER (meteorlar yanar). 4) TERMOSFER/İYONOSFER (en üst, radyo dalgaları).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 57</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Karasal iklim özellikleri?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Kıtaların içlerinde. ÇOK SICAK yaz, ÇOK SOĞUK kış. Günlük/yıllık sıcaklık farkı FAZLA. Yağış AZ. Step bitkileri.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 58</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Muson iklimi nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Güney ve Güneydoğu Asya (Hindistan, Tayland). Yaz = ŞİDDETLİ yağış (muson rüzgarları). Kış = Kuru. Pirinç tarımı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 59</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Step iklimi özellikleri?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Yarı kurak. Yağış AZ (250-500 mm). Kısa boylu otsu bitkiler (çayır). Hayvancılık yapılır. Orta Asya, Patagonya.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 60</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Nüfus piramidi nasıl okunur?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Taban GENİŞ = Genç nüfus çok (gelişmekte). Taban DAR = Yaşlı nüfus çok (gelişmiş). Ortanca yaş DÜŞÜK = Genç ülke.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 61</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Çalışma çağı nüfus nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">15-64 yaş arası nüfus. Bu grup YÜKSEK = Ekonomi güçlü. Bu grup DÜŞÜK = Bağımlı nüfus fazla (çocuk+yaşlı).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 62</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Tsunami nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Denizde/kıyıda DEPREM → Dev dalgalar oluşur. Kıyı bölgelerini vurur. 2004 Hint Okyanusu tsunamisi örnek.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 63</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Sel/Taşkın ne zaman olur?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">AŞIRI YAĞIŞ → Nehir taşar. Muson Asyası, tropikal bölgelerde sık görülür. Sıcak iklim = Daha fazla sel riski.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 64</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Çığ nedir, nerede olur?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Kar kütlesinin yamaçlardan hızla kayması. Dağlık + karlı bölgelerde (Doğu Anadolu, Alpler). Eğim + kar birikimi = ÇIĞ.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 65</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Çöl iklimi özellikleri?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Yağış ÇOK AZ (<250 mm). Gündüz ÇOK SICAK, gece SOĞUK. Bitki örtüsü YOK/AZ. Sahra, Gobi çölü örnek.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 66</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Okyanusal iklim özellikleri?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Okyanus kıyılarında. Yıl boyunca ılık + YAĞIŞlı. Sıcaklık farkı AZ. Batı Avrupa (İngiltere, Fransa kıyıları).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 67</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Türkiye'nin iklim özellikleri?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Kıyılar = Akdeniz/Karadeniz iklimi. İç kısımlar = KARASAL (sert kış, sıcak yaz). 7 bölge, 3 iklim kuşağı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 68</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Türkiye'nin yükseltisi doğuya doğru?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Batıdan doğuya doğru yükselti ARTAR. Doğu Anadolu en yüksek. Göller de batıdan doğuya yükselir.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 69</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Doğu Karadeniz yağış özelliği?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Türkiye'nin EN YAĞIŞLI bölgesi. Yıl boyunca yağışlı. Sık orman. Dağlar + nem = ÇOK yağış.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 70</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Ekonomik faaliyetler detaylı?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Birincil: Tarım, hayvancılık, madencilik, balıkçılık. İkincil: Sanayi, imalat, inşaat. Üçüncül: Hizmet (öğretmen, doktor, şoför). Dörtüncül: Bilgi teknoloji, yazılım.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 71</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Obruk, Dolin, Uvala, Polye?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Karstik şekiller. Kireçtaşı çözünmesiyle oluşur. Obruk (küçük çukur) → Dolin → Uvala → Polye (en büyük çukur).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 72</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Yükselti basamakları nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Dağlarda yukarı çıkıldıkça bitki türü değişir. Alt = Ihlamur. Orta = Kayın. Yüksek = Ladin. En üst = Çayır (ağaç yok).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 73</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Doğal bölge vs İşlevsel bölge?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Doğal/Şekilsel: Doğa veya tek özelliğe göre (iklim bölgesi, çöl bölgesi). İşlevsel: İnsan yapımı, hizmet için (kalkınma projesi, serbest ticaret bölgesi).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 74</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Kuraklık nedir, nerede?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Uzun süre yağış yok = KURAKLIK. Sahra güneyinde (Sahel), Doğu Afrika sık görülür. İklim değişikliği etkisi.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 75</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Türkiye'de nüfus dağılımı?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Kıyılar + batı = YOĞUN (İstanbul, İzmir, Ankara). Doğu Anadolu = SEYREK (dağlık, sert iklim). Çukurova = Tarıma uygun, yoğun.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📜 EK TARİH KARTLARI (76-90)</h3>
+                    
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 76</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Gazneli Mahmut kimdir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Gazne Devleti sultanı (998-1030). Hindistan'a 17 sefer yaptı. Abbasi halifesinden "Sultan" unvanını ALAN İLK Türk hükümdarı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 77</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Malazgirt Zaferi ne zaman, neden önemli?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">1071. Selçuklu (Alp Arslan) vs Bizans (Romanos Diyojen). Sonuç: Selçuklu kazandı → Anadolu'nun kapıları Türklere AÇILDI!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 78</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Melikşah kimdir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Büyük Selçuklu sultanı (1072-1092). Veziri: Nizamülmülk. Selçukluları en güçlü dönemine taşıdı. İslam dünyasında saygınlık kazandı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 79</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Osmanlı Devleti nasıl kuruldu?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">1299. Osman Gazi kurdu. Kuzeybatı Anadolu (Söğüt-Domaniç). Bizans sınırında (uç beyliği). Moğol istilasından kaçan Oğuzlar kurdı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 80</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Divanıhümayun nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Osmanlı'da en yüksek devlet meclisi. Padişah + vezirler + ulema. Savaş-barış kararı, önemli davalar burada görülür. Veliaht belirlenmez!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 81</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Tanzimat Fermanı ne zaman, neden?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">1839. Sultan Abdülmecit. Batılı reformlar (hukuk eşitliği, can-mal güvenliği). Amaç: Devleti güçlendirmek, Avrupa'nın desteğini almak.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 82</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">I. Meşrutiyet ne zaman?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">1876. Kanun-i Esasi ilan edildi (ilk anayasa). Meclis-i Mebusan açıldı (parlamento). Abdülhamit II kapattı (1878) → kısa sürdü.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 83</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">II. Meşrutiyet ne zaman?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">1908. Jön Türkler (İttihat ve Terakki) zorladı. Meclis yeniden açıldı. 1913-1918 İttihat ve Terakki iktidarda.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 84</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">İzmir'in işgali ne zaman?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">15 Mayıs 1919. Yunan ordusu İzmir'i işgal etti. Milli direniş başladı. Mustafa Kemal 19 Mayıs'ta Samsun'a çıktı.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 85</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Kuvayımilliye nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Milli Kuvvetler. İşgallere karşı halkın kurduğu silahlı güçler. Düzenli ordu yokken direndi. Sonra düzenli orduya dönüştü (1920).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 86</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Sakarya Meydan Muharebesi?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">23 Ağustos - 13 Eylül 1921. 22 gün sürdü. Yunan ordusu yenildi, geri çekildi. Başkomutan Mustafa Kemal. Dönüm noktası!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 87</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Büyük Taarruz ne zaman?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">26 Ağustos 1922. Son savaş. Yunan ordusu tamamen yenildi. 30 Ağustos Başkomutan Meydan Muharebesi → Zafer! 9 Eylül İzmir kurtuldu.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 88</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Mudanya Mütarekesi ne zaman?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">11 Ekim 1922. Yunanistan ateşkes istedi. İtilaf Devletleri kabul etti. Doğu Trakya Türkiye'ye bırakıldı. Lozan öncesi ateşkes.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 89</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Teşkilat-ı Esasiye Kanunu?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">20 Ocak 1921. İlk TBMM anayasası. Kuvvetler birliği (yasama+yürütme+yargı TBMM'de). Egemenlik kayıtsız şartsız milletindir.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 90</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Saltanatın kaldırılması?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">1 Kasım 1922. Saltanat sistemi kaldırıldı (padişahlık bitti). Halifelik devam etti (1924'e kadar). Cumhuriyet öncesi adım.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🧠 EK FELSEFE KARTLARI (91-110)</h3>
+                    
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 91</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Platon İdealar Kuramı?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Gerçek dünya = İDEALAR dünyası (mükemmel, değişmez). Bizim dünya = Gölgeler (kopya, değişir). Duyular yanıltır, akıl gerçeği bulur.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 92</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Descartes "Düşünüyorum o halde varım"?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Her şeyden şüphe et. Ama DÜŞÜNDÜĞÜMDEN şüphe edemem → Düşünen BİR ŞEY varım. Bilginin kesin temeli: Aklım!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 93</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Anselmus Tanrı kanıtlaması?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">En mükemmel varlık = Tanrı (tanım). Sadece zihinde olsa, zihin DIŞINDA da olan daha mükemmel olur. O halde Tanrı zihin DIŞINDA da var!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 94</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Gazali nedensellik eleştirisi?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Ateş her zaman yakmaz! Yakmasa da mantıken çelişki yok. Neden-sonuç = ZORUNLU değil, Allah'ın iradesi. Mucize olabilir.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 95</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Hume nedensellik eleştirisi?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Neden-sonuç bağını GÖREMEYIZ. Sadece birbiri ardına olayları görürüz. Nedensellik = Zihnimizin alışkanlığı, kesin bilgi değil!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 96</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Epiküros haz felsefesi?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Haz = Acıdan kaçınmak + Huzur. Maddi hazlar DEĞİL, RUHSAL huzur önemli. Basit yaşam, korku yok = Mutluluk.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 97</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Sartre varoluşçuluk?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">"Varoluş özden önce gelir." İnsan doğduğunda ÖZ yok. Kendi seçimleriyle özünü YARATIR. Özgürsün, sorumlusun!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 98</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Nietzsche üstinsan?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Kendi değerlerini yaratan insan = Üstinsan. Sürü ahlakını reddeder. Yaşama sevincini dolu dolu yaşar. Güçlü iradeli.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 99</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Pragmatizm nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Doğru = İŞE YARAYAN. Soyut teoriler değil, SONUÇ önemli. Pratik fayda varsa doğrudur. William James, John Dewey.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 100</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Fenomenoloji nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">"Şeylerin kendisine" dön. Ön yargıları bir kenara bırak. Nesnenin BİZATİHİ kendisini deneyimle. Husserl, Heidegger.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 101</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">İbn Rüşd vs Gazali?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Gazali: Nedensellik kesin değil, mucize olabilir. İbn Rüşd: Doğa KANUNLARA uyar, mucize mantığı bilimi yok eder. Akıl güvenilirdir!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 102</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Farabi felsefe-din ilişkisi?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Felsefe = Akılla ispatlar. Din = İnandırma yoluyla. Aynı hakikate farklı yollardan ulaşırlar. Çelişmez!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 103</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Apriori vs Aposteriori?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Apriori = Deneyimden ÖNCE (matematik: 2+2=4). Aposteriori = Deneyimden SONRA (suyun kaynama noktası deneyimle öğrenilir).</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 104</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Locke "Boş levha"?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Zihin doğduğunda BOŞ levha (tabula rasa). Tüm bilgi DENEYİM ile gelir. Doğuştan fikir yok. Empirizm!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 105</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Kant sentezi nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Bilgi = AKIL + DENEYİM. Sadece akıl yetmez, sadece deneyim yetmez. İkisi birlikte bilgiyi oluşturur. Rasyonalizm + Empirizm sentezi!</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 106</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Hegel diyalektik?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Tez → Antitez → Sentez. Her fikir karşıtını doğurur, ikisi sentezle birleşir. Hakikat SÜREÇ içinde gelişir, an'lık değil.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 107</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Ütopya nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Hayali ideal toplum modeli. Sorunlara çözüm önerir. Ancak değişmez/katı olduğu için totaliter risk taşır. Platon Devlet, More Ütopya.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 108</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Pozitivizm nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Sadece BİLİMSEL bilgi geçerlidir. Ölçülebilir, gözlemlenebilir olmalı. Metafizik/din bilgi sayılmaz. Auguste Comte.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 109</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Toplum sözleşmesi nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Doğa durumunda (devletsiz) kaos var. İnsanlar SÖZLEŞME yapıp devleti kurar. Özgürlüklerinden biraz feragat eder, güvenlik kazanır. Hobbes, Locke, Rousseau.</p>
+                        </div>
+                    </div>
+
+                    <div class="flash-card" onclick="flipCard(this)">
+                        <div class="flash-card-front">
+                            <h4>KART 110</h4>
+                            <p style="font-size: 1.2em; margin-top: 15px;">Panteizm nedir?</p>
+                        </div>
+                        <div class="flash-card-back">
+                            <p style="font-size: 1.1em;">Tanrı = Evren. Her şey Tanrı'nın parçası. Doğa = Tanrısal. Aşkın (dışsal) Tanrı yok, içkin Tanrı var. Spinoza.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary" onclick="markAllCardsLearned()">
+                        ✅ Tüm Kartları Öğrendim! (+110 Kart)
+                    </button>
+                </div>
+            </div>
+
+            <!-- ŞIK ELEME TAB -->
+            <div id="teknikler" class="tab-content">
+                <div class="motivasyon-box">
+                    <span class="emoji">🎯</span>
+                    Bilmediğin soruda bile 2-3 şık eleyebilirsen şansın %50'ye çıkar!
+                </div>
+
+                <div class="card">
+                    <h3>📌 TEKNİK 1: "Hangisi SÖYLENEMEZ / ULAŞILAMAZ" Soruları</h3>
+                    <p style="margin-bottom: 15px; font-size: 1.1em;"><strong>🎯 Temel Kural:</strong> 4 şık DOĞRU, 1 şık YANLIŞ. Metinde OLMAYAN veya metinle ÇELİŞEN şıkkı bul.</p>
+                    
+                    <div style="background: #fef3c7; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <h4 style="color: #92400e;">🔍 GERÇEK SORU ÖRNEĞİ (2019 TYT - Tarih Soru 1):</h4>
+                        <p style="margin: 10px 0;"><strong>Metin:</strong> "Hunlar batıya doğru yayılmaya başlamış ve Karadeniz'in kuzeyinde bulunan Germen kavimlerini batıya doğru itmişlerdir. Kavimler Göçü adı verilen bu süreçte Hunlar Avrupa siyasetinde etkin hâle gelirken ikiye ayrılan Roma İmparatorluğu önemli sorunlarla karşı karşıya kalmıştır."</p>
+                        <p style="margin: 10px 0;"><strong>Soru:</strong> Kavimler Göçü'nün sonuçlarından biri olarak hangisi gösterilemez?</p>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li><strong style="color: green;">A) Türk kültürü Avrupa'da yayılmıştır.</strong> ✓ (Metinde YOK ama mantıklı)</li>
+                            <li><strong style="color: green;">B) Avrupa'nın etnik yapısı değişmiştir.</strong> ✓ (Metinde: "Germen kavimlerini itti")</li>
+                            <li><strong style="color: green;">C) Roma İmparatorluğu güç kaybetmeye başlamıştır.</strong> ✓ (Metinde: "önemli sorunlar")</li>
+                            <li><strong style="color: red;">D) Bilim ve teknikte önemli gelişmeler yaşanmıştır.</strong> ❌ CEVAP!</li>
+                            <li><strong style="color: green;">E) Avrupa'da siyasi dengeler değişmiştir.</strong> ✓ (Metinde: "Hunlar etkin hale geldi")</li>
+                        </ul>
+                        <p style="margin-top: 15px; background: white; padding: 15px; border-radius: 5px;">
+                            <strong>NEDEN D?</strong> Kavimler Göçü bir SAVAŞ/GÖÇ olayı. "Bilim ve teknik gelişme" böyle bir durumun sonucu OLAMAZ. Metinde de geçmiyor. Göçler genelde kaos, yıkım getirir, bilim gelişmez!
+                        </p>
+                    </div>
+
+                    <div style="background: #e0f2fe; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <h4 style="color: #0369a1;">🔍 GERÇEK SORU ÖRNEĞİ 2 (2019 TYT - Felsefe Soru 11):</h4>
+                        <p style="margin: 10px 0;"><strong>Metin:</strong> "Felsefe yapmak, 'hayatı doğrudan deneyimleme tavrından' ve 'yaşamla yüzleşme' düşüncesinden ayrı tutulamaz. Hatta felsefeyle iç içe olan insan, yaşamın ne olduğunu sorgularken aynı zamanda yaşamın görünen yüzünün ötesine de nüfuz eder."</p>
+                        <p style="margin: 10px 0;"><strong>Soru:</strong> Bu parçadan felsefeyle ilgili hangisi ULAŞILAMAZ?</p>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li><strong style="color: green;">A) Var olanın ardındaki gerçeği arar.</strong> ✓ (Metinde: "görünen yüzün ÖTESİNE nüfuz eder")</li>
+                            <li><strong style="color: green;">B) Bireyin deneyimlerinden bağımsız değildir.</strong> ✓ (Metinde: "hayatı doğrudan deneyimleme")</li>
+                            <li><strong style="color: red;">C) Sorunlara genelgeçer soyut çözümler sunar.</strong> ❌ CEVAP!</li>
+                            <li><strong style="color: green;">D) Herkesin ilgilendiği bir alan değildir.</strong> ✓ (Metinde: "felsefeyle İÇ İÇE OLAN insan" - yani herkes değil)</li>
+                            <li><strong style="color: green;">E) Hayatın özünü ve anlamını sorgular.</strong> ✓ (Metinde: "yaşamın ne olduğunu sorgular")</li>
+                        </ul>
+                        <p style="margin-top: 15px; background: white; padding: 15px; border-radius: 5px;">
+                            <strong>NEDEN C?</strong> Metinde "felsefe çözüm sunar" demiyor. "Sorgular, nüfuz eder" diyor. Felsefe SORULAR sorar, kesin çözüm vermez!
+                        </p>
+                    </div>
+
+                    <div style="background: #dbeafe; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <h4>✅ ADİM ADİM ÇÖZÜM YÖNTEMİ:</h4>
+                        <ol style="margin-left: 20px; line-height: 2.2;">
+                            <li><strong>1. ADIM:</strong> Metni YAVAŞÇA 2 kez oku. Acele etme! Anahtar kelimelerin altını çiz (zihninde)</li>
+                            <li><strong>2. ADIM:</strong> Soruyu oku: "Hangisi SÖYLENEMEZ/ULAŞILAMAZ" mi yoksa "Hangisi SÖYLENEBİLİR/ULAŞILABİLİR" mi?</li>
+                            <li><strong>3. ADIM:</strong> Her şıkkı tek tek metinle karşılaştır. Şıkkın yanına ✓ (metinde var) veya ❌ (metinde yok) yaz</li>
+                            <li><strong>4. ADIM:</strong> "SÖYLENEMEZ" sorusu ise: 4 tane ✓ bul, 1 tane ❌ olan cevaptır!</li>
+                            <li><strong>5. ADIM:</strong> Emin değilsen: Metinle ÇELİŞEN veya ALAKASIZ olan şıkkı seç</li>
+                        </ol>
+                    </div>
+
+                    <div style="background: #fef3c7; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #92400e;">💡 ÖNEMLİ İPUCU:</h4>
+                        <p style="line-height: 1.8;">Bilmediğin bir konu çıktıysa bile <strong>SADECE METNİ KULLAN!</strong> Kendi bilgine güvenme. Metin ne diyorsa o doğru. Mesela "Hunlar bilim geliştirdi mi?" bilmiyorsun ama metinde yok → metinde yoksa CEVAP odur!</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📌 TEKNİK 2: AŞIRI KELİME AVCILIĞI</h3>
+                    <p style="margin-bottom: 15px; font-size: 1.1em;"><strong>🎯 Temel Kural:</strong> "HER ZAMAN", "HİÇBİR", "SADECE", "MUTLAKA" gibi kelimeler genelde YANLIŞ şıklardadır!</p>
+                    
+                    <div style="background: #fce7f3; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <h4 style="color: #9f1239;">⚠️ TEHLİKELİ (AŞIRI) KELİMELER - BUNLARI GÖRDÜĞÜNDE ELE!</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 15px;">
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid red;">
+                                <strong style="color: red;">HER ZAMAN</strong><br><small>(hayatta her zaman olan şey yok)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid red;">
+                                <strong style="color: red;">HİÇBİR ZAMAN</strong><br><small>(çok kesin, genelde yanlış)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid red;">
+                                <strong style="color: red;">SADECE</strong><br><small>(tek şey olamaz genelde)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid red;">
+                                <strong style="color: red;">MUTLAKA</strong><br><small>(kesinlik ifade eder)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid red;">
+                                <strong style="color: red;">TÜM / HEP</strong><br><small>(istisnasız demek)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid red;">
+                                <strong style="color: red;">TAMAMEN</strong><br><small>(yüzde 100 demek)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid red;">
+                                <strong style="color: red;">ASLA</strong><br><small>(hiçbir zaman anlamında)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid red;">
+                                <strong style="color: red;">YALNIZCA</strong><br><small>(sadece anlamında)</small>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 20px; color: #15803d;">✅ GÜVENLİ KELİMELER - BUNLAR GENELDE DOĞRU ŞIKLARDA!</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 15px;">
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid green;">
+                                <strong style="color: green;">GENELLİKLE</strong><br><small>(çoğu zaman ama her zaman değil)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid green;">
+                                <strong style="color: green;">ÇOĞUNLUKLA</strong><br><small>(çoğu durumda)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid green;">
+                                <strong style="color: green;">BAZEN</strong><br><small>(her zaman değil)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid green;">
+                                <strong style="color: green;">OLABİLİR</strong><br><small>(ihtimal var)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid green;">
+                                <strong style="color: green;">ÇOĞU KERE</strong><br><small>(sıklıkla ama her zaman değil)</small>
+                            </div>
+                            <div style="background: white; padding: 10px; border-radius: 5px; text-align: center; border: 2px solid green;">
+                                <strong style="color: green;">BÜYÜK ÖLÇÜDE</strong><br><small>(çoğunlukla)</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: #e0f2fe; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #0369a1;">🔍 GERÇEK SORU ÖRNEĞİ (2018 TYT - Felsefe):</h4>
+                        <p><strong>Soru:</strong> Felsefe ile ilgili hangisi söylenebilir?</p>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li><strong style="color: red;">A) Her zaman kesin sonuçlar verir</strong> ❌ ("HER ZAMAN" kelimesi var → ELE!)</li>
+                            <li><strong style="color: red;">B) Hiçbir şekilde bilimle ilgilenmez</strong> ❌ ("HİÇBİR" kelimesi var → ELE!)</li>
+                            <li><strong style="color: green;">C) Genellikle evrensel sorular sorar</strong> ✓ ("GENELLİKLE" güvenli kelime)</li>
+                            <li><strong style="color: red;">D) Sadece ahlak konularını inceler</strong> ❌ ("SADECE" kelimesi var → ELE!)</li>
+                            <li><strong style="color: green;">E) Bazen bilimle kesişen alanları vardır</strong> ✓ ("BAZEN" güvenli kelime)</li>
+                        </ul>
+                        <p style="margin-top: 15px; background: white; padding: 15px; border-radius: 5px;">
+                            <strong>Sonuç:</strong> 3 şık elendi (A, B, D). Kalan C ve E arasında seçim yapman gerekir. Şansın %50! Felsefe bilgine güvenirsen C'yi seçersin (çünkü evrensel sorular sorar). Ama bilmesen bile 3 şık eleyebildin! 🎯
+                        </p>
+                    </div>
+
+                    <div style="background: #fef3c7; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #92400e;">🔍 GERÇEK SORU ÖRNEĞİ 2 (Coğrafya mantık sorusu):</h4>
+                        <p><strong>Soru:</strong> Akdeniz iklimi ile ilgili hangisi söylenebilir?</p>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li><strong style="color: red;">A) Her zaman bol yağış alır</strong> ❌ ("HER ZAMAN" → ELE! Akdeniz yazları kuraktır)</li>
+                            <li><strong style="color: green;">B) Genellikle yazları sıcak ve kuraktır</strong> ✓ ("GENELLİKLE" güvenli)</li>
+                            <li><strong style="color: red;">C) Hiçbir mevsim yağış almaz</strong> ❌ ("HİÇBİR" → ELE! Kış yağışlıdır)</li>
+                            <li><strong style="color: red;">D) Sadece tropikal bölgelerde görülür</strong> ❌ ("SADECE" → ELE!)</li>
+                            <li><strong style="color: green;">E) Kışları genellikle ılık ve yağışlıdır</strong> ✓ ("GENELLİKLE" güvenli)</li>
+                        </ul>
+                        <p style="margin-top: 15px; background: white; padding: 15px; border-radius: 5px;">
+                            <strong>Sonuç:</strong> 3 şık elendi! Kalan B ve E doğru (ikisi de Akdeniz ikliminin özellikleri). Soru tek cevap istiyorsa B daha genel olduğu için B'yi seç. Ama önemli olan: Akdeniz iklimi bilmeseniz bile 3 şık eleyebildiniz! 🎯
+                        </p>
+                    </div>
+
+                    <div style="background: #dcfce7; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #166534;">💡 PRATİK KURAL:</h4>
+                        <ol style="margin-left: 20px; line-height: 2;">
+                            <li>Soruyu okudun → Şıklara bak</li>
+                            <li>"Her zaman", "hiçbir", "sadece", "mutlaka", "tüm" gördün mü? → O şıkkı ELE!</li>
+                            <li>"Genellikle", "çoğunlukla", "bazen", "olabilir" gördün mü? → O şık GÜVENLİ!</li>
+                            <li>5 şıktan 2-3 tanesini elediysen → Başarılı! Kalan şıklardan birini seç</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📌 TEKNİK 3: METİN ANALİZİ (Felsefe/Tarih Uzun Metinler)</h3>
+                    <p style="margin-bottom: 15px; font-size: 1.1em;"><strong>🎯 Temel Kural:</strong> Uzun metinlerde DETAYLARA TAKIL, ANA FİKRİ BUL!</p>
+                    
+                    <div style="background: #e0f2fe; padding: 20px; border-radius: 8px;">
+                        <h4>📖 ADİM ADİM METİN OKUMA YÖNTEMİ:</h4>
+                        <ol style="margin-left: 20px; line-height: 2.2;">
+                            <li><strong>1. İLK CÜMLE:</strong> Çoğu zaman konuyu söyler. Örn: "Sokrates bilgeliği tanımlarken..." → Konu: Sokrates'in bilgelik tanımı</li>
+                            <li><strong>2. SON CÜMLE:</strong> Çoğu zaman sonuç/özet burada. Örn: "...dolayısıyla kesin bilgi mümkün değildir." → Ana fikir: Kesin bilgi yok</li>
+                            <li><strong>3. ÖRNEKLER:</strong> "Örneğin...", "Mesela...", "Bunlardan biri..." ile başlayan cümleler → ATLA! Bunlar ara detay. Ana fikri anladıysan yeter</li>
+                            <li><strong>4. ANAHTAR KELİMELER:</strong> "Ancak", "Fakat", "Oysa", "Çünkü", "Dolayısıyla", "Bu yüzden" → Bu kelimelerden SONRAKİ cümle ÇOK ÖNEMLİ!</li>
+                            <li><strong>5. KONTRAST:</strong> "X der ama Y der" → İkisini de not al, soru hangisini soruyor bak</li>
+                        </ol>
+                    </div>
+
+                    <div style="background: #fef3c7; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #92400e;">🔍 GERÇEK SORU ÖRNEĞİ (2019 TYT Felsefe Soru 12):</h4>
+                        <p style="margin: 10px 0;"><strong>Metin (UZUN):</strong> "Bir mağara düşünün. Mahkûmlar, yüzleri mağaranın arka duvarına dönük zincirlenmiş. Ömürleri boyunca orada tutulmuşlar... Arkalarında bir ateş yanmakta... gelip geçenlerden bazıları ellerinde birtakım nesneler taşırlar ve bu nesnelerin gölgeleri de duvara yansır. Mağaranın içindeki mahkûmlar her zaman yalnızca gölgeleri görür. Gölgelerin gerçek şeyler olduklarına inanırlar, ama aslında gerçek şeyleri hiç görmezler."</p>
+                        <p style="margin: 10px 0; font-weight: bold; color: #0369a1;">HIZLI OKUMA YÖNTEMİ:</p>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li>İlk cümle: "Bir mağara düşünün" → Konu: Mağara alegorisi</li>
+                            <li>Ara detaylar: Mahkûmlar, ateş, gölgeler... → ATLA!</li>
+                            <li><strong>Son cümle: "Gölgelerin gerçek şeyler olduklarına inanırlar, ama aslında gerçek şeyleri hiç görmezler."</strong> → ANA FİKİR!</li>
+                        </ul>
+                        <p style="margin: 10px 0;"><strong>Soru:</strong> Bu parçadan hangisi ÇIKARILAMAZ?</p>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li>A) Gerçekliğin doğası değişmez...</li>
+                            <li>B) Duyuların yanıltıcılığından...</li>
+                            <li>C) Aklın çalışma ilkeleri...</li>
+                            <li>D) Duyuların kullanımı...</li>
+                            <li><strong style="color: green;">E) Duyular aracılığıyla bildiklerimiz tümüyle bir yanılsama olabilir.</strong> ✓ CEVAP!</li>
+                        </ul>
+                        <p style="margin-top: 15px; background: white; padding: 15px; border-radius: 5px;">
+                            <strong>NEDEN E?</strong> Ana fikir: İnsanlar gölgeleri görüyor, gerçeği görmüyor. Yani DUYULAR YANILTIYOR. E şıkkı bunu söylüyor. Uzun metni okumana gerek yoktu, sadece son cümleyi anlasan yeterliydi! 🎯
+                        </p>
+                    </div>
+
+                    <div style="background: #dcfce7; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #166534;">💡 ZAMAN KAZANMA HİLESİ:</h4>
+                        <p style="line-height: 1.8;">Uzun felsefe metinleri çıktıysa:</p>
+                        <ol style="margin-left: 20px; line-height: 2;">
+                            <li>Önce SORUYU oku → "Ne soruluyor?"</li>
+                            <li>Sonra METNİN İLK ve SON cümlesini oku</li>
+                            <li>Hala anlamadıysan ortasını da oku</li>
+                            <li>Örnekler/detaylar fazlaysa atla, ana fikri yakala yeter!</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📌 TEKNİK 4: COĞRAFYA GRAFİK/HARİTA SORULARI</h3>
+                    <p style="margin-bottom: 15px; font-size: 1.1em;"><strong>🎯 Temel Kural:</strong> Grafik/haritaya dikkatli bak, EKSENLERİ ve LEJANTı oku!</p>
+                    
+                    <div style="background: #e0f2fe; padding: 20px; border-radius: 8px;">
+                        <h4>📊 GRAFİK OKUMA ADIMLARI:</h4>
+                        <ol style="margin-left: 20px; line-height: 2.2;">
+                            <li><strong>1. BAŞLIK:</strong> "Sıcaklık-Yağış Grafiği", "Nüfus Piramidi" → Ne grafiği?</li>
+                            <li><strong>2. EKSENLER:</strong> X ekseni ne (ay/yıl)? Y ekseni ne (sıcaklık/yağış)?</li>
+                            <li><strong>3. EN YÜKSEK/DÜŞÜK:</strong> En yüksek değer nerede? En düşük değer nerede?</li>
+                            <li><strong>4. PATTERN:</strong> Yaz yağışlı mı kurak mı? Kış yağışlı mı kurak mı? → İklimi bulursun!</li>
+                            <li><strong>5. ŞIKLAR:</strong> Kayseri mi (karasal), İzmir mi (Akdeniz) soruluyor → Grafiğe göre seç</li>
+                        </ol>
+                    </div>
+
+                    <div style="background: #fef3c7; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #92400e;">💡 ÇOK ÖNEMLİ İKLİM İPUÇLARI:</h4>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li><strong>Akdeniz İklimi:</strong> YAZ kurak (az yağış) + KIŞ yağışlı → Kıyı şehirleri (İzmir, Antalya)</li>
+                            <li><strong>Karasal İklim:</strong> Yıllık yağış AZ + Sıcaklık farkı FAZLA (yazın +30°C, kışın -10°C) → İç Anadolu (Kayseri, Erzurum)</li>
+                            <li><strong>Karadeniz İklimi:</strong> YIL BOYUNCA yağışlı → Karadeniz kıyısı (Trabzon, Rize)</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #dcfce7; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #166534;">🗺️ HARİTA SORULARI İÇİN:</h4>
+                        <ol style="margin-left: 20px; line-height: 2;">
+                            <li><strong>LEJANT (renk açıklaması):</strong> Hangi renk neyi gösteriyor? Mavi = deniz, yeşil = orman, sarı = step...</li>
+                            <li><strong>SORU:</strong> "Hangi bölgede X var?" → Haritada X'i gösterir rengi/işareti bul</li>
+                            <li><strong>ŞIKLAR:</strong> Şıklardaki bölgeleri haritada işaretle, hangisi doğru bul</li>
+                            <li><strong>ELEMİNASYON:</strong> Bildiğin yanlışları ele, kalan şıkları seç</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📌 TEKNİK 5: TARİH TARİH/OLAY SORULARI</h3>
+                    <p style="margin-bottom: 15px; font-size: 1.1em;"><strong>🎯 Temel Kural:</strong> Tarihleri EZBERLEMEDİYSEN mantık yürüt, sıralama yap!</p>
+                    
+                    <div style="background: #fef3c7; padding: 20px; border-radius: 8px;">
+                        <h4 style="color: #92400e;">💡 MANTIK YÜRÜTME ÖRNEKLERİ:</h4>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li><strong>Soru:</strong> "İzmir'in işgali hangi olayla ilişkilidir?"<br>
+                                → <strong>Mantık:</strong> İşgal = Savaş başlangıcı → Milli Mücadele başladı → Cevap: Millî cemiyetler kurdular</li>
+                            <li><strong>Soru:</strong> "Lozan öncesi hangi karar alındı?"<br>
+                                → <strong>Mantık:</strong> Lozan = Barış antlaşması → Öncesinde savaş kazanıldı → Saltanat kaldırıldı (1922) → Cevap: Saltanat kaldırılması</li>
+                            <li><strong>Soru:</strong> "Hangi devlet Selçuklularla savaştı?"<br>
+                                → <strong>Şıklar:</strong> Bizans, Moğollar, Haçlılar... → <strong>Eleme:</strong> Moğollar çok geç (1200'ler sonu), Bizans erken (1071 Malazgirt) → Cevap: Bizans</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #dcfce7; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #166534;">📅 TEMEL TARİH SIRALAMASINI BİL:</h4>
+                        <ol style="margin-left: 20px; line-height: 2;">
+                            <li>İlk Türk Devletleri (500-1000) → Hunlar, Göktürkler, Uygurlar</li>
+                            <li>Selçuklular (1000-1300) → Malazgirt 1071</li>
+                            <li>Osmanlı (1299-1922) → Kuruluş 1299</li>
+                            <li>Milli Mücadele (1919-1922) → İzmir işgali 1919, Lozan 1923</li>
+                            <li>Cumhuriyet (1923-) → 29 Ekim 1923</li>
+                        </ol>
+                        <p style="margin-top: 10px;"><strong>Bu sıralamayı bilirsen</strong> tarih sorularında eleme yapabilirsin! Mesela "1071'de hangi olay?" diye sorulursa → Osmanlı olamaz (1299'da kuruldu), Milli Mücadele olamaz (1919). Demek ki SELÇUKLU dönemi → Malazgirt! 🎯</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📌 TEKNİK 6: SON ÇARENİZ - TAHMİN SANATI!</h3>
+                    <div style="background: #dcfce7; padding: 20px; border-radius: 8px;">
+                        <h4 style="color: #166534;">🎲 MATEMATİK GERÇEK:</h4>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <tr style="background: #166534; color: white;">
+                                <th style="padding: 10px; border: 1px solid #ccc;">Kaç Şık Eledin?</th>
+                                <th style="padding: 10px; border: 1px solid #ccc;">Doğru Yapma Şansın</th>
+                                <th style="padding: 10px; border: 1px solid #ccc;">Beklenen Net Kazanç</th>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">0 (5 şık var)</td>
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">%20 (1/5)</td>
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">0 net (zararsız)</td>
+                            </tr>
+                            <tr style="background: #f0fdf4;">
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">1 (4 şık kaldı)</td>
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">%25 (1/4)</td>
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">0 net (zararsız)</td>
+                            </tr>
+                            <tr style="background: #dcfce7;">
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;"><strong>2 (3 şık kaldı)</strong></td>
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;"><strong>%33 (1/3)</strong></td>
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;"><strong>+0.08 net (KÂRLI!)</strong></td>
+                            </tr>
+                            <tr style="background: #86efac;">
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;"><strong>3 (2 şık kaldı)</strong></td>
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;"><strong>%50 (1/2)</strong></td>
+                                <td style="padding: 10px; border: 1px solid #ccc; text-align: center;"><strong>+0.25 net (ÇOK KÂRLI!)</strong></td>
+                            </tr>
+                        </table>
+                        <p style="margin-top: 15px; background: white; padding: 15px; border-radius: 5px; font-weight: bold; color: #166534;">
+                            ⚠️ ALTTIN KURAL: En az 2 şık eleyebilirsen, TAHMİN ET! Boş bırakma! Matematik senin yanında! 🎯
+                        </p>
+                    </div>
+
+                    <div style="background: #fef3c7; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <h4 style="color: #92400e;">🎯 TAHMİN SIRASINDA YAPMAN GEREKENLER:</h4>
+                        <ol style="margin-left: 20px; line-height: 2.2;">
+                            <li><strong>AŞIRI KELİME VAR MI?</strong> "Her zaman", "hiçbir", "sadece" gördüysen → ELE!</li>
+                            <li><strong>ÇOK DETAYLI ŞIK VAR MI?</strong> Diğerlerinden çok uzun, çok detaylı şık → Genelde YANLIŞ (ÖSYM tuzak kuruyor)</li>
+                            <li><strong>MANTIKLI OLMAYAN VAR MI?</strong> Örn: "Deprem tsunami oluşturur" vs "Deprem erozyon oluşturur" → Erozyon mantıksız, ele!</li>
+                            <li><strong>2 ŞIK KALDI MI?</strong> İkisi de mantıklıysa → DAHA GENEL olanı seç! Genel ifadeler genelde doğru</li>
+                            <li><strong>ZAMAN KALDI MI?</strong> 30 saniye kaldıysa → Hızlıca seç, başka soruya geç!</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white;">
+                    <h3>🔥 FİNAL TAVSİYELERİ - SINAVA GİRERKEN BUNLARI UNUT!</h3>
+                    <ol style="margin-left: 20px; line-height: 2.5; font-size: 1.1em;">
+                        <li><strong>HER SORUDA EN AZ 1-2 ŞIK ELE!</strong> Hiçbir soruyu tam boş bırakma!</li>
+                        <li><strong>METNİ 2 KEZ OKU!</strong> Acele edip yanlış anlama, metni yavaş oku</li>
+                        <li><strong>AŞIRI KELİME GÖRDÜN MÜ?</strong> Direkt ele, düşünme bile!</li>
+                        <li><strong>BİLMEDİĞİN KONULARDA PANİK YAPMA!</strong> Mantık yürüt, eleme yap, tahmin et!</li>
+                        <li><strong>ZAMAN YÖNETİMİ:</strong> 20 soru / 30 dakika = 1.5 dk/soru. Uzun süren soruyu atla, sonra dön!</li>
+                        <li><strong>BOŞ BIRAKMA!</strong> En az 2 şık elediysen işaretle, matematik senin yanında!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- İSTATİSTİK TAB -->
+            <div id="istatistik" class="tab-content">
+                <div class="motivasyon-box">
+                    <span class="emoji">📊</span>
+                    <span id="motivasyonMesaj">Başarı yolunda ilerliyorsun!</span>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="completedDays">0</div>
+                        <div class="stat-label">Tamamlanan Gün</div>
+                        <div style="margin-top: 10px;">
+                            <div style="background: var(--bg-light); height: 8px; border-radius: 10px; overflow: hidden;">
+                                <div id="dayProgressBar" style="background: var(--success); height: 100%; width: 0%; transition: width 0.5s;"></div>
+                            </div>
+                            <small style="color: var(--text-light); margin-top: 5px; display: block;">30 Günden <span id="remainingDays">30</span> gün kaldı</small>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="learnedCards">0</div>
+                        <div class="stat-label">Öğrenilen Kart</div>
+                        <div style="margin-top: 10px;">
+                            <div style="background: var(--bg-light); height: 8px; border-radius: 10px; overflow: hidden;">
+                                <div id="cardProgressBar" style="background: var(--warning); height: 100%; width: 0%; transition: width 0.5s;"></div>
+                            </div>
+                            <small style="color: var(--text-light); margin-top: 5px; display: block;">70 Karttan <span id="remainingCards">70</span> kart kaldı</small>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="streak">0</div>
+                        <div class="stat-label">Üst Üste Gün 🔥</div>
+                        <small style="color: var(--text-light); margin-top: 10px; display: block;">Her gün çalış, serini kırma!</small>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🏆 Kazanılan Rozetler</h3>
+                    <div id="badgeContainer" style="margin-top: 20px; min-height: 100px;">
+                        <p style="color: var(--text-light); text-align: center;">Henüz rozet kazanmadın. Çalışmaya başla!</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📈 Haftalık İlerleme</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                        <div style="background: var(--bg-light); padding: 15px; border-radius: 8px;">
+                            <h4>Hafta 1-2</h4>
+                            <div style="margin-top: 10px;">
+                                <div style="background: white; height: 8px; border-radius: 10px; overflow: hidden;">
+                                    <div id="week12Progress" style="background: #6366f1; height: 100%; width: 0%; transition: width 0.5s;"></div>
+                                </div>
+                                <small style="color: var(--text-light); margin-top: 5px; display: block;"><span id="week12Text">0/14 gün</span></small>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-light); padding: 15px; border-radius: 8px;">
+                            <h4>Hafta 3</h4>
+                            <div style="margin-top: 10px;">
+                                <div style="background: white; height: 8px; border-radius: 10px; overflow: hidden;">
+                                    <div id="week3Progress" style="background: #10b981; height: 100%; width: 0%; transition: width 0.5s;"></div>
+                                </div>
+                                <small style="color: var(--text-light); margin-top: 5px; display: block;"><span id="week3Text">0/7 gün</span></small>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-light); padding: 15px; border-radius: 8px;">
+                            <h4>Hafta 4</h4>
+                            <div style="margin-top: 10px;">
+                                <div style="background: white; height: 8px; border-radius: 10px; overflow: hidden;">
+                                    <div id="week4Progress" style="background: #f59e0b; height: 100%; width: 0%; transition: width 0.5s;"></div>
+                                </div>
+                                <small style="color: var(--text-light); margin-top: 5px; display: block;"><span id="week4Text">0/9 gün</span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>⚙️ Sıfırla</h3>
+                    <p style="margin-bottom: 15px; color: var(--text-light);">Tüm ilerlemeyi silmek istiyorsan (yeniden başlamak için):</p>
+                    <button class="btn btn-primary" onclick="resetProgress()" style="background: var(--danger);">
+                        🔄 Tüm İlerlemeyi Sıfırla
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // LocalStorage anahtarları
+        const STORAGE_KEYS = {
+            completedDays: 'tyt_completed_days',
+            learnedCards: 'tyt_learned_cards',
+            streak: 'tyt_streak',
+            lastStudyDate: 'tyt_last_study_date',
+            badges: 'tyt_badges'
+        };
+
+        // Başlangıçta ilerlemeyi yükle
+        loadProgress();
+
+        function showTab(tabName) {
+            // Tüm tabları gizle
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Seçili tabı göster
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        function updateProgress() {
+            let completedCount = 0;
+            for (let i = 1; i <= 30; i++) {
+                const checkbox = document.getElementById(`day${i}`);
+                if (checkbox && checkbox.checked) {
+                    completedCount++;
+                    checkbox.parentElement.classList.add('completed');
+                } else if (checkbox) {
+                    checkbox.parentElement.classList.remove('completed');
+                }
+            }
+
+            // LocalStorage'a kaydet
+            localStorage.setItem(STORAGE_KEYS.completedDays, completedCount);
+
+            // İlerleme çubuğunu güncelle
+            const percentage = (completedCount / 30) * 100;
+            document.getElementById('mainProgress').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = 
+                `${completedCount}/30 gün tamamlandı (${Math.round(percentage)}%)`;
+
+            // İstatistikleri güncelle
+            document.getElementById('dayCounter').textContent = completedCount;
+            document.getElementById('completedDays').textContent = completedCount;
+            document.getElementById('remainingDays').textContent = 30 - completedCount;
+            document.getElementById('dayProgressBar').style.width = percentage + '%';
+
+            // Haftalık ilerleme
+            updateWeeklyProgress(completedCount);
+
+            // Seri güncelle
+            updateStreak();
+
+            // Rozet kontrolü
+            checkBadges(completedCount);
+
+            // Motivasyon mesajı
+            updateMotivation(completedCount);
+        }
+
+        function updateWeeklyProgress(completedCount) {
+            const week12 = Math.min(completedCount, 14);
+            const week3 = Math.max(0, Math.min(completedCount - 14, 7));
+            const week4 = Math.max(0, Math.min(completedCount - 21, 9));
+
+            document.getElementById('week12Progress').style.width = (week12 / 14 * 100) + '%';
+            document.getElementById('week3Progress').style.width = (week3 / 7 * 100) + '%';
+            document.getElementById('week4Progress').style.width = (week4 / 9 * 100) + '%';
+
+            document.getElementById('week12Text').textContent = `${week12}/14 gün`;
+            document.getElementById('week3Text').textContent = `${week3}/7 gün`;
+            document.getElementById('week4Text').textContent = `${week4}/9 gün`;
+        }
+
+        function markAllCardsLearned() {
+            const newTotal = 110;
+            localStorage.setItem(STORAGE_KEYS.learnedCards, newTotal);
+            document.getElementById('cardCounter').textContent = newTotal;
+            document.getElementById('learnedCards').textContent = newTotal;
+            document.getElementById('remainingCards').textContent = 110 - newTotal;
+            document.getElementById('cardProgressBar').style.width = (newTotal / 110 * 100) + '%';
+            
+            alert('🎉 MUHTEŞEM! 110 kartın TAMAMINI tamamladın! Artık tüm temel bilgilere sahipsin. Soru çözmeye odaklan!');
+            checkBadges(parseInt(localStorage.getItem(STORAGE_KEYS.completedDays) || 0));
+        }
+
+        function updateStreak() {
+            const today = new Date().toDateString();
+            const lastStudy = localStorage.getItem(STORAGE_KEYS.lastStudyDate);
+            let streak = parseInt(localStorage.getItem(STORAGE_KEYS.streak) || 0);
+
+            if (lastStudy !== today) {
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                
+                if (lastStudy === yesterday.toDateString()) {
+                    streak++;
+                } else if (lastStudy) {
+                    streak = 1;
+                } else {
+                    streak = 1;
+                }
+
+                localStorage.setItem(STORAGE_KEYS.lastStudyDate, today);
+                localStorage.setItem(STORAGE_KEYS.streak, streak);
+            }
+
+            document.getElementById('streak').textContent = streak;
+        }
+
+        function checkBadges(completedDays) {
+            const badges = JSON.parse(localStorage.getItem(STORAGE_KEYS.badges) || '[]');
+            const badgeContainer = document.getElementById('badgeContainer');
+            const learnedCards = parseInt(localStorage.getItem(STORAGE_KEYS.learnedCards) || 0);
+            const streak = parseInt(localStorage.getItem(STORAGE_KEYS.streak) || 0);
+
+            const allBadges = [
+                { id: 'first_day', condition: completedDays >= 1, text: '🎯 İlk Adım', desc: 'İlk günü tamamladın!' },
+                { id: 'week1', condition: completedDays >= 7, text: '📅 1. Hafta', desc: '7 gün tamamlandı' },
+                { id: 'week2', condition: completedDays >= 14, text: '🔥 2. Hafta', desc: '14 gün tamamlandı' },
+                { id: 'week3', condition: completedDays >= 21, text: '💪 3. Hafta', desc: '21 gün tamamlandı' },
+                { id: 'champion', condition: completedDays >= 30, text: '🏆 ŞAMPİYON', desc: '30 gün tamamlandı!' },
+                { id: 'card_master', condition: learnedCards >= 55, text: '🃏 Kart Ustası', desc: '55+ kart ezberledim' },
+                { id: 'card_legend', condition: learnedCards >= 110, text: '👑 Kart Efsanesi', desc: '110 kartın TAMAMINI ezberledim!' },
+                { id: 'streak_5', condition: streak >= 5, text: '🔥 5 Gün Seri', desc: '5 gün üst üste çalıştım' },
+                { id: 'streak_10', condition: streak >= 10, text: '⚡ 10 Gün Seri', desc: '10 gün üst üste çalıştım' }
+            ];
+
+            let newBadges = false;
+            allBadges.forEach(badge => {
+                if (badge.condition && !badges.includes(badge.id)) {
+                    badges.push(badge.id);
+                    newBadges = true;
+                }
+            });
+
+            if (newBadges) {
+                localStorage.setItem(STORAGE_KEYS.badges, JSON.stringify(badges));
+            }
+
+            if (badges.length > 0) {
+                badgeContainer.innerHTML = allBadges
+                    .filter(b => badges.includes(b.id))
+                    .map(b => `
+                        <div class="badge badge-success">
+                            ${b.text}<br>
+                            <small style="font-weight: normal;">${b.desc}</small>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        function updateMotivation(completedDays) {
+            const messages = [
+                { max: 0, text: 'Hadi başla! İlk adımı at! 🚀' },
+                { max: 7, text: 'Harika gidiyorsun! Devam et! 💪' },
+                { max: 14, text: '2 hafta tamamlandı! Yarı yoldasın! 🔥' },
+                { max: 21, text: '3 hafta! Mükemmelsin! 🌟' },
+                { max: 30, text: 'Finaldesin! Son sprint! 🏃‍♂️' },
+                { max: 999, text: 'TEBRİKLER! 30 GÜNÜ TAMAMLADIN! 🎉🏆' }
+            ];
+
+            const message = messages.find(m => completedDays <= m.max);
+            document.getElementById('motivasyonMesaj').textContent = message.text;
+        }
+
+        function loadProgress() {
+            const completedCount = parseInt(localStorage.getItem(STORAGE_KEYS.completedDays) || 0);
+            const learnedCards = parseInt(localStorage.getItem(STORAGE_KEYS.learnedCards) || 0);
+            const streak = parseInt(localStorage.getItem(STORAGE_KEYS.streak) || 0);
+
+            // Checkboxları işaretle
+            for (let i = 1; i <= completedCount; i++) {
+                const checkbox = document.getElementById(`day${i}`);
+                if (checkbox) {
+                    checkbox.checked = true;
+                }
+            }
+
+            // İstatistikleri güncelle
+            document.getElementById('cardCounter').textContent = learnedCards;
+            document.getElementById('learnedCards').textContent = learnedCards;
+            document.getElementById('remainingCards').textContent = 110 - learnedCards;
+            document.getElementById('cardProgressBar').style.width = (learnedCards / 110 * 100) + '%';
+
+            updateProgress();
+        }
+
+        function resetProgress() {
+            if (confirm('TÜM İLERLEMEYİ SİLMEK İSTEDİĞİNE EMİN MİSİN? Bu işlem geri alınamaz!')) {
+                if (confirm('Son kez soruyorum: Emin misin? ❌')) {
+                    localStorage.clear();
+                    location.reload();
+                }
+            }
+        }
+
+        // Sayfa yüklendiğinde
+        window.addEventListener('load', () => {
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
